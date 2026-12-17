@@ -3,6 +3,7 @@
 (function () {
   const CONFIG = {
     whatsapp: "18582437162",            // digits only, with country code (1 = US)
+    whatsappDisplay: "+1 (858) 243-7162",
     email: "julian.edward.reyes@gmail.com",
     foundingSpots: 10,                  // founding-student spots left
 
@@ -21,7 +22,9 @@
 
   const root = document.documentElement;
   const lang = () => (root.dataset.lang === "en" ? "en" : "pt");
-  const waLink = (text) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text || WA_MSG[lang()])}`;
+  // A page can set its own default message with data-wa-pt / data-wa-en on <html>
+  const defaultMsg = () => (lang() === "en" ? root.dataset.waEn : root.dataset.waPt) || WA_MSG[lang()];
+  const waLink = (text) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text || defaultMsg())}`;
 
   /* ---------- Floating WhatsApp button ---------- */
   function addFloatingButton() {
@@ -52,12 +55,12 @@
           levels: [["Iniciante", "A1–A2", "Ótimo ponto de partida! Vamos construir uma base sólida, com explicações em português quando precisar."],
                    ["Intermediário", "B1–B2", "Você já tem uma boa base. Agora é hora de destravar a fala com muita conversação."],
                    ["Avançado", "C1–C2", "Impressionante! Vamos refinar sua fluência para carreira, provas e situações reais."]],
-          msg: (lvl, sc) => `Olá Julian! Fiz o teste de nível no site e acertei ${sc}/10 (${lvl}). Quero agendar minha aula experimental grátis.` },
+          msg: (lvl, sc) => `Olá Julian! Fiz o teste de nível no site e acertei ${sc}/10 (${lvl}). Quero saber mais sobre as aulas!` },
     en: { label: "Complete the sentence", of: "of", result: "You got", estimated: "Your estimated level:", book: "Book a free class", redo: "Retake the test",
           levels: [["Beginner", "A1–A2", "Great starting point! We'll build a solid foundation, with explanations in Portuguese when you need them."],
                    ["Intermediate", "B1–B2", "You already have a good base. Now it's time to unlock your speaking with lots of conversation."],
                    ["Advanced", "C1–C2", "Impressive! Let's polish your fluency for your career, exams and real-life situations."]],
-          msg: (lvl, sc) => `Hi Julian! I took the level test on your website and got ${sc}/10 (${lvl}). I'd like to book my free trial class.` },
+          msg: (lvl, sc) => `Hi Julian! I took the level test on your website and got ${sc}/10 (${lvl}). I'd like to know more about your classes!` },
   };
 
   function levelTest(el) {
@@ -191,6 +194,7 @@
     document.querySelectorAll("[data-wa]").forEach((a) => { a.href = waLink(); a.target = "_blank"; a.rel = "noopener"; });
     document.querySelectorAll("[data-email]").forEach((a) => { a.href = "mailto:" + CONFIG.email; if (a.dataset.email === "show") a.textContent = CONFIG.email; });
     document.querySelectorAll("[data-pt][data-en]").forEach((e) => (e.textContent = e.dataset[l]));
+    document.querySelectorAll("[data-wa-display]").forEach((e) => (e.textContent = CONFIG.whatsappDisplay));
     document.querySelectorAll("[data-spots]").forEach((e) => (e.textContent = CONFIG.foundingSpots));
     document.querySelectorAll("[data-lang-toggle] button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.set === l)));
     tests.forEach((t) => t.render());

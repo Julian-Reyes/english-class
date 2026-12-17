@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-lang="pt"
+  data-title-pt="Inglês com Julian — Inglês sem travar" data-title-en="English with Julian — Speak English without freezing"
+  data-wa-pt="Olá Julian! Vi seu site e quero agendar minha primeira conversa grátis de 20 min."
+  data-wa-en="Hi Julian! I saw your website and I'd like to book my free 20-min first chat.">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inglês com Julian — Inglês sem travar</title>
+<script>(function(){var q=new URLSearchParams(location.search).get("lang"),s;try{s=localStorage.getItem("lang")}catch(e){}var l=q||s||((navigator.language||"").toLowerCase().indexOf("en")===0?"en":"pt");document.documentElement.dataset.lang=l==="en"?"en":"pt";})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+<style>
+  :root { --cream: #fff6ee; --coral: #ee6a55; --plum: #33223a; --peach: #fde8df; --blush: #f8dccd; --gold: #f6c66f; --muted: #6e5f70; --lt-on-bg: #33223a; --lt-on-fg: #fff6ee; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Lato, system-ui, sans-serif; background: var(--cream); color: var(--plum); line-height: 1.6; overflow-x: hidden; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+  .caps { text-transform: uppercase; letter-spacing: .12em; font-weight: 900; font-size: 14px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 28px; border-radius: 14px; font: inherit; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; font-size: 14px; text-decoration: none; border: 0; cursor: pointer; transition: transform .15s, background .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-plum { background: var(--plum); color: var(--cream); }
+  .btn-coral { background: var(--coral); color: #fff; }
+  .btn-line { background: transparent; color: var(--plum); box-shadow: inset 0 0 0 2px var(--plum); }
+
+  .fbar { background: var(--coral); color: #fff; text-align: center; font-weight: 700; font-size: 14px; padding: 10px 16px; letter-spacing: .02em; }
+  .fbar a { color: #fff; font-weight: 900; margin-left: 6px; }
+
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 28px; padding-bottom: 12px; gap: 16px; }
+  .pill { background: var(--plum); color: var(--cream); border-radius: 999px; padding: 10px 24px; font-weight: 900; font-size: 14px; letter-spacing: .04em; text-decoration: none; white-space: nowrap; }
+  nav ul { list-style: none; display: flex; gap: 26px; font-weight: 700; font-size: 15px; }
+  nav ul a { text-decoration: none; } nav ul a:hover { color: var(--coral); }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .tagline { font-weight: 900; font-size: 13px; letter-spacing: .04em; }
+
+  /* Hero */
+  .hero { position: relative; padding: 56px 0 72px; }
+  .hero h1 { font-weight: 900; text-transform: uppercase; line-height: .92; letter-spacing: -.01em; font-size: clamp(72px, 13vw, 168px); }
+  .hero h1 .c { color: var(--coral); display: block; }
+  .hero .lead { font-size: clamp(20px, 2.2vw, 26px); margin: 32px 0 40px; max-width: 620px; line-height: 1.45; }
+  .hero .ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .deco { position: absolute; border-radius: 50%; background: var(--blush); pointer-events: none; z-index: -1; }
+  .deco.rings { width: 240px; height: 240px; top: 10px; right: 4%; }
+  .deco.rings::before, .deco.rings::after { content: ""; position: absolute; border-radius: 50%; border: 2px solid #f1a796; inset: 30px; }
+  .deco.rings::after { inset: 70px; }
+  .deco.smile { width: 220px; height: 220px; right: 10%; bottom: -30px; }
+  .deco.smile::before { content: ""; position: absolute; inset: 22px; border-radius: 50%; border: 3px solid var(--coral); }
+  .deco.smile::after { content: ""; position: absolute; left: 62px; right: 62px; top: 84px; height: 40px; border-top: 3px solid var(--coral); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+
+  section { padding: 90px 0; }
+  .pt0 { padding-top: 0; }
+  .sec-title { font-weight: 900; text-transform: uppercase; font-size: clamp(36px, 5vw, 60px); line-height: 1; margin: 14px 0 16px; }
+  .sec-title .c { color: var(--coral); }
+  .sec-sub { color: var(--muted); font-size: 18px; max-width: 620px; }
+
+  /* Feature rows (from flyer) */
+  .rows { display: grid; gap: 14px; margin-top: 28px; max-width: 820px; }
+  .row { display: flex; gap: 22px; align-items: center; background: var(--peach); border-radius: 18px; padding: 20px 26px; transition: transform .2s; }
+  .row:hover { transform: translateX(6px); }
+  .row .n { flex: none; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: var(--plum); color: #fff; font-weight: 900; font-size: 15px; }
+  .row:first-child .n { background: var(--coral); }
+  .row h3 { font-weight: 900; text-transform: uppercase; letter-spacing: .08em; font-size: 19px; }
+  .row p { color: var(--muted); letter-spacing: .03em; }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 360px 1fr; gap: 64px; align-items: center; }
+  .portrait { aspect-ratio: 1; border-radius: 50%; background: var(--blush); position: relative; display: grid; place-items: center; overflow: hidden; }
+  .portrait::before { content: ""; position: absolute; inset: 24px; border-radius: 50%; border: 2px solid #f1a796; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .portrait .mono { font-weight: 900; font-size: 170px; color: var(--coral); }
+  .about p { font-size: 18px; color: var(--muted); margin-bottom: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .chips span { background: var(--peach); border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 14px; }
+
+  /* Level test */
+  .test-band { background: var(--peach); }
+  .lt-box { background: #fff; border-radius: 24px; padding: 44px; max-width: 760px; margin: 40px auto 0; box-shadow: 0 20px 50px rgba(51,34,58,.08); }
+  .lt-progress { display: flex; gap: 6px; margin-bottom: 22px; }
+  .lt-progress i { flex: 1; height: 8px; border-radius: 9px; background: var(--peach); }
+  .lt-progress i.on { background: var(--coral); }
+  .lt-label { text-transform: uppercase; letter-spacing: .12em; font-weight: 900; font-size: 12px; color: var(--muted); }
+  .lt-q { font-weight: 900; font-size: 32px; margin: 10px 0 24px; line-height: 1.2; }
+  .lt-opts { display: grid; gap: 12px; }
+  .lt-opt { text-align: left; padding: 16px 22px; border-radius: 16px; border: 2px solid transparent; background: var(--cream); color: var(--plum); font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; transition: border-color .2s; }
+  .lt-opt:hover { border-color: var(--coral); }
+  .lt-result { text-align: center; }
+  .lt-badge { font-weight: 900; text-transform: uppercase; font-size: 56px; color: var(--coral); margin-top: 6px; line-height: 1.1; }
+  .lt-cefr { font-weight: 900; letter-spacing: .12em; }
+  .lt-desc { color: var(--muted); margin: 12px auto 26px; max-width: 460px; }
+
+  /* Tips */
+  .tips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+  .tip { background: #fff; border-radius: 20px; padding: 26px; border: 2px solid var(--peach); }
+  .tip .no { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--coral); text-decoration-thickness: 2px; }
+  .tip .yes { font-weight: 900; font-size: 19px; margin: 6px 0 12px; }
+  .tip .yes::before { content: "→ "; color: var(--coral); }
+  .tip p { color: var(--muted); font-size: 15px; }
+  .tip p b { color: var(--plum); }
+
+  /* Pricing (plum band from flyer) */
+  .pricing { background: var(--plum); color: var(--cream); padding: 80px 0; }
+  .pricing .caps { color: #e9d6dc; }
+  .price-grid { display: grid; grid-template-columns: 1fr 1fr; margin-top: 40px; }
+  .price-col { padding: 8px 48px 8px 0; }
+  .price-col + .price-col { border-left: 1px solid #6f4b66; padding-left: 48px; }
+  .price-col .caps { color: #f3b9a8; font-size: 15px; }
+  .price-col .p { font-weight: 900; font-size: clamp(56px, 7vw, 84px); line-height: 1; margin: 22px 0 14px; color: #fff; }
+  .price-col .d { color: #e9d6dc; letter-spacing: .04em; }
+  .price-col .f { display: inline-block; margin-top: 18px; background: var(--coral); color: #fff; border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 14px; }
+  .price-col ul { list-style: none; margin: 24px 0 28px; display: grid; gap: 8px; }
+  .price-col li::before { content: "✓  "; color: var(--gold); font-weight: 900; }
+  .price-col .btn { background: var(--cream); color: var(--plum); }
+  .price-col.best .btn { background: var(--coral); color: #fff; }
+  .extras { margin-top: 44px; padding-top: 24px; border-top: 1px solid #6f4b66; color: #e9d6dc; letter-spacing: .04em; display: flex; gap: 22px; flex-wrap: wrap; }
+  .extras b { color: #fff; }
+
+  /* Founding */
+  .founding { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; background: #fff; border-radius: 28px; padding: 56px; border: 2px solid var(--peach); position: relative; overflow: hidden; }
+  .founding .deco { z-index: 0; width: 200px; height: 200px; right: -50px; top: -50px; }
+  .founding > *:not(.deco) { position: relative; }
+  .perks { list-style: none; display: grid; gap: 12px; }
+  .perks li { background: var(--peach); border-radius: 16px; padding: 16px 20px; font-weight: 700; }
+  .perks small { display: block; color: var(--muted); font-weight: 400; }
+  .spots { color: var(--coral); font-weight: 900; text-transform: uppercase; letter-spacing: .1em; margin: 18px 0 22px; }
+
+  /* CTA band (gold from flyer) */
+  .cta-band { background: var(--gold); padding: 48px 0; }
+  .cta-band .wrap { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .cta-band h2 { font-weight: 900; font-size: clamp(32px, 4vw, 46px); line-height: 1.05; }
+  .cta-band p { letter-spacing: .04em; margin-top: 8px; font-size: 18px; }
+  .wa-card { display: block; background: var(--plum); color: var(--cream); border-radius: 18px; padding: 18px 40px; text-align: center; text-decoration: none; min-width: 320px; transition: transform .15s; }
+  .wa-card:hover { transform: translateY(-3px); }
+  .wa-card .caps { color: var(--gold); font-size: 13px; }
+  .wa-card .num { font-weight: 900; font-size: 22px; letter-spacing: .06em; margin-top: 4px; }
+  .mail { margin-top: 12px; font-weight: 700; display: block; }
+
+  footer { background: var(--plum); color: #cdb9c4; font-size: 14px; padding: 26px 0; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer a { text-decoration: none; } footer a:hover { color: #fff; }
+
+  @media (max-width: 960px) {
+    nav ul, .tagline { display: none; }
+    .about, .founding, .tips { grid-template-columns: 1fr; }
+    .about .portrait { max-width: 300px; }
+    .price-grid { grid-template-columns: 1fr; }
+    .price-col { padding: 0 0 36px; }
+    .price-col + .price-col { border-left: 0; border-top: 1px solid #6f4b66; padding: 36px 0 0; }
+    .lt-box, .founding { padding: 28px; }
+    .deco.rings { width: 150px; height: 150px; }
+    .deco.smile { display: none; }
+    .wa-card { min-width: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="fbar">
+  <span lang="pt">🎉 Alunos fundadores: 20% OFF nos 3 primeiros meses · restam <span data-spots>10</span> vagas</span>
+  <span lang="en">🎉 Founding students: 20% OFF your first 3 months · <span data-spots>10</span> spots left</span>
+  <a href="#fundador"><span lang="pt">Ver oferta →</span><span lang="en">See offer →</span></a>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a class="pill" href="#"><span lang="pt">INGLÊS COM JULIAN</span><span lang="en">ENGLISH WITH JULIAN</span></a>
+    <ul>
+      <li><a href="#aulas"><span lang="pt">Aulas</span><span lang="en">Lessons</span></a></li>
+      <li><a href="#sobre"><span lang="pt">Sobre</span><span lang="en">About</span></a></li>
+      <li><a href="#teste"><span lang="pt">Teste</span><span lang="en">Test</span></a></li>
+      <li><a href="#planos"><span lang="pt">Planos</span><span lang="en">Pricing</span></a></li>
+    </ul>
+    <div class="nav-right">
+      <span class="tagline"><span lang="pt">AMERICANO · UBERLÂNDIA</span><span lang="en">AMERICAN · UBERLÂNDIA</span></span>
+      <div class="lang-toggle" data-lang-toggle><button data-set="pt">PT</button><button data-set="en">EN</button></div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="deco rings"></div>
+  <div class="deco smile"></div>
+  <div class="wrap">
+    <h1 lang="pt">Inglês<span class="c">sem travar.</span></h1>
+    <h1 lang="en">English<span class="c">no freezing.</span></h1>
+    <p class="lead" lang="pt">Você não precisa falar perfeito para começar.<br>Precisa começar a falar.</p>
+    <p class="lead" lang="en">You don't need to speak perfectly to start.<br>You need to start speaking.</p>
+    <div class="ctas">
+      <a class="btn btn-coral" data-wa href="#"><span lang="pt">Primeira conversa grátis</span><span lang="en">Free first chat</span></a>
+      <a class="btn btn-line" href="#teste"><span lang="pt">Descobrir meu nível</span><span lang="en">Find my level</span></a>
+    </div>
+  </div>
+</header>
+
+<section id="aulas" class="pt0">
+  <div class="wrap">
+    <div class="caps"><span lang="pt">Aulas feitas para a vida real</span><span lang="en">Lessons made for real life</span></div>
+    <div class="rows">
+      <div class="row"><span class="n">01</span><div><h3><span lang="pt">Conversação de verdade</span><span lang="en">Real conversation</span></h3><p lang="pt">Perca o medo e ganhe naturalidade.</p><p lang="en">Lose the fear and sound natural.</p></div></div>
+      <div class="row"><span class="n">02</span><div><h3><span lang="pt">Inglês pro seu trabalho</span><span lang="en">English for your job</span></h3><p lang="pt">Reuniões, entrevistas e apresentações.</p><p lang="en">Meetings, interviews and presentations.</p></div></div>
+      <div class="row"><span class="n">03</span><div><h3><span lang="pt">Feedback personalizado</span><span lang="en">Personalized feedback</span></h3><p lang="pt">Pronúncia, vocabulário e frases naturais.</p><p lang="en">Pronunciation, vocabulary and natural phrasing.</p></div></div>
+      <div class="row"><span class="n">04</span><div><h3><span lang="pt">Do iniciante ao avançado</span><span lang="en">Beginner to advanced</span></h3><p lang="pt">Explicações em português quando você precisar.</p><p lang="en">Explanations in Portuguese whenever you need them.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre" class="pt0">
+  <div class="wrap about">
+    <div class="portrait">
+      <!-- Replace the line below with: <img src="../assets/julian.jpg" alt="Julian"> -->
+      <span class="mono">J</span>
+    </div>
+    <div>
+      <div class="caps" style="color:var(--coral)"><span lang="pt">Prazer, Julian</span><span lang="en">Nice to meet you</span></div>
+      <h2 class="sec-title">Hi! I'm <span class="c">Julian.</span></h2>
+      <p lang="pt">Sou americano, de San Diego, na Califórnia, e moro em Uberlândia há alguns anos. Falo português e dou aulas de inglês para brasileiros de todos os níveis, online ou presencialmente.</p>
+      <p lang="en">I'm American, from San Diego, California, and I've lived in Uberlândia for several years. I speak Portuguese and teach English to Brazilians of every level, online or in person.</p>
+      <p lang="pt">Sei exatamente onde os brasileiros travam, e minhas aulas são feitas para destravar: muita conversa, zero vergonha de errar.</p>
+      <p lang="en">I know exactly where Brazilians get stuck, and my lessons are built to get you unstuck: lots of conversation, zero shame about mistakes.</p>
+      <div class="chips">
+        <span>🇺🇸 San Diego, CA</span><span>📍 Uberlândia, MG</span>
+        <span lang="pt">🗣️ Fala português</span><span lang="en">🗣️ Speaks Portuguese</span>
+        <span lang="pt">💻 Online ou presencial</span><span lang="en">💻 Online or in person</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="teste" class="test-band">
+  <div class="wrap" style="text-align:center">
+    <div class="caps" style="color:var(--coral)"><span lang="pt">Teste grátis · 2 minutos</span><span lang="en">Free test · 2 minutes</span></div>
+    <h2 class="sec-title" lang="pt">Qual é o seu <span class="c">nível?</span></h2>
+    <h2 class="sec-title" lang="en">What's your <span class="c">level?</span></h2>
+    <div class="lt-box" style="text-align:left" data-level-test data-btn="btn btn-coral" data-btn2="btn btn-line"></div>
+  </div>
+</section>
+
+<section id="dicas">
+  <div class="wrap">
+    <div class="caps" style="color:var(--coral)"><span lang="pt">Dicas rápidas</span><span lang="en">Quick tips</span></div>
+    <h2 class="sec-title" lang="pt">Erros que <span class="c">todo brasileiro</span> comete.</h2>
+    <h2 class="sec-title" lang="en">Mistakes <span class="c">every Brazilian</span> makes.</h2>
+    <div class="tips">
+      <div class="tip"><div class="no">I have 25 years.</div><div class="yes">I'm 25 years old.</div><p lang="pt">Idade usa <b>to be</b>, não <b>to have</b>.</p><p lang="en">Age uses <b>to be</b>, not <b>to have</b>.</p></div>
+      <div class="tip"><div class="no">Actually, I live in Uberlândia.</div><div class="yes">Currently, I live in Uberlândia.</div><p lang="pt"><b>Actually</b> = na verdade. Atualmente = <b>currently</b>.</p><p lang="en"><b>Actually</b> = in fact. "Atualmente" = <b>currently</b>.</p></div>
+      <div class="tip"><div class="no">I pretend to travel.</div><div class="yes">I plan to travel.</div><p lang="pt"><b>Pretend</b> = fingir. Pretender = <b>plan / intend</b>.</p><p lang="en"><b>Pretend</b> = to fake. "Pretender" = <b>plan / intend</b>.</p></div>
+      <div class="tip"><div class="no">I bought it at the library.</div><div class="yes">I bought it at the bookstore.</div><p lang="pt"><b>Library</b> = biblioteca. Livraria = <b>bookstore</b>.</p><p lang="en"><b>Library</b> = biblioteca. "Livraria" = <b>bookstore</b>.</p></div>
+      <div class="tip"><div class="no">All my parents came.</div><div class="yes">All my relatives came.</div><p lang="pt"><b>Parents</b> = pai e mãe. Parentes = <b>relatives</b>.</p><p lang="en"><b>Parents</b> = mom and dad. "Parentes" = <b>relatives</b>.</p></div>
+      <div class="tip"><div class="no">I'm agree with you.</div><div class="yes">I agree with you.</div><p lang="pt"><b>Agree</b> já é verbo, sem "am".</p><p lang="en"><b>Agree</b> is already a verb. No "am".</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="planos" class="pricing">
+  <div class="wrap">
+    <div class="caps"><span lang="pt">Escolha o seu ritmo &nbsp;/&nbsp; Online · 60 min</span><span lang="en">Choose your pace &nbsp;/&nbsp; Online · 60 min</span></div>
+    <div class="price-grid">
+      <div class="price-col">
+        <div class="caps"><span lang="pt">4 aulas / mês</span><span lang="en">4 lessons / month</span></div>
+        <div class="p">R$ 380</div>
+        <div class="d"><span lang="pt">R$ 95/aula · 1x por semana</span><span lang="en">R$ 95/lesson · once a week</span></div>
+        <div class="f"><span lang="pt">Fundador: R$ 304 nos 3 primeiros meses</span><span lang="en">Founding: R$ 304 for 3 months</span></div>
+        <ul lang="pt"><li>Aulas particulares 1:1</li><li>Plano personalizado</li><li>Material digital incluso</li></ul>
+        <ul lang="en"><li>Private 1:1 lessons</li><li>Personalized plan</li><li>Digital materials included</li></ul>
+        <a class="btn" data-wa href="#"><span lang="pt">Quero 1x por semana</span><span lang="en">Once a week</span></a>
+      </div>
+      <div class="price-col best">
+        <div class="caps"><span lang="pt">8 aulas / mês</span><span lang="en">8 lessons / month</span></div>
+        <div class="p">R$ 720</div>
+        <div class="d"><span lang="pt">R$ 90/aula · 2x por semana</span><span lang="en">R$ 90/lesson · twice a week</span></div>
+        <div class="f"><span lang="pt">Fundador: R$ 576 nos 3 primeiros meses</span><span lang="en">Founding: R$ 576 for 3 months</span></div>
+        <ul lang="pt"><li>Evolução mais rápida</li><li>Prática no WhatsApp entre as aulas</li><li>Melhor valor por aula</li></ul>
+        <ul lang="en"><li>Faster progress</li><li>WhatsApp practice between lessons</li><li>Best price per lesson</li></ul>
+        <a class="btn" data-wa href="#"><span lang="pt">Quero 2x por semana</span><span lang="en">Twice a week</span></a>
+      </div>
+    </div>
+    <div class="extras">
+      <span lang="pt"><b>Avulsa</b> R$ 110</span><span lang="en"><b>Single lesson</b> R$ 110</span>
+      <span>•</span>
+      <span lang="pt"><b>Presencial</b> em Uberlândia sob consulta</span><span lang="en"><b>In person</b> in Uberlândia on request</span>
+      <span>•</span>
+      <span lang="pt">Pix ou cartão, sem fidelidade</span><span lang="en">Pix or card, no contract</span>
+    </div>
+  </div>
+</section>
+
+<section id="fundador">
+  <div class="wrap">
+    <div class="founding">
+      <div class="deco"></div>
+      <div>
+        <div class="caps" style="color:var(--coral)"><span lang="pt">Oferta de lançamento</span><span lang="en">Launch offer</span></div>
+        <h2 class="sec-title" lang="pt">Seja um aluno <span class="c">fundador.</span></h2>
+        <h2 class="sec-title" lang="en">Be a founding <span class="c">student.</span></h2>
+        <p class="sec-sub" lang="pt">As 10 primeiras pessoas que se inscreverem pelo site ganham condições especiais. Em troca, só peço um depoimento sincero depois do primeiro mês.</p>
+        <p class="sec-sub" lang="en">The first 10 people to sign up through the website get special perks. In return, I only ask for an honest review after the first month.</p>
+        <div class="spots"><span lang="pt">Restam <span data-spots>10</span> vagas</span><span lang="en"><span data-spots>10</span> spots left</span></div>
+        <a class="btn btn-plum" data-wa href="#"><span lang="pt">Quero minha vaga</span><span lang="en">Claim my spot</span></a>
+      </div>
+      <ul class="perks">
+        <li><span lang="pt">💸 20% de desconto</span><span lang="en">💸 20% off</span><small lang="pt">nos 3 primeiros meses</small><small lang="en">for your first 3 months</small></li>
+        <li><span lang="pt">☕ Primeira conversa grátis</span><span lang="en">☕ Free first chat</span><small lang="pt">20 min para conhecer seus objetivos</small><small lang="en">20 min to talk about your goals</small></li>
+        <li><span lang="pt">📅 Prioridade nos horários</span><span lang="en">📅 First pick of times</span><small lang="pt">escolha antes de todo mundo</small><small lang="en">choose before anyone else</small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="contato">
+  <div class="wrap">
+    <div>
+      <h2 lang="pt">Vamos bater um papo?</h2><h2 lang="en">Shall we chat?</h2>
+      <p lang="pt">Primeira conversa de 20 min gratuita</p><p lang="en">Your first 20-min chat is free</p>
+    </div>
+    <div>
+      <a class="wa-card" data-wa href="#"><div class="caps">WhatsApp</div><div class="num" data-wa-display>+1 (858) 243-7162</div></a>
+      <a class="mail" data-email="show" href="#">e-mail</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span lang="pt">© 2026 Inglês com Julian · Aulas online e presenciais · Uberlândia, MG</span>
+    <span lang="en">© 2026 English with Julian · Online &amp; in-person lessons · Uberlândia, MG</span>
+    <span><a data-wa href="#">WhatsApp</a> · <a data-email href="#">e-mail</a> · <a href="../privacidade/"><span lang="pt">Privacidade</span><span lang="en">Privacy</span></a></span>
+  </div>
+</footer>
+
+</body>
+</html>
