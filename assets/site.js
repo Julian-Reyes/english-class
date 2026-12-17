@@ -2,7 +2,7 @@
    Edit CONFIG below to change contact details everywhere at once. */
 (function () {
   const CONFIG = {
-    whatsapp: "5534900000000",          // TODO: real number, digits only, with 55 + area code (34 = Uberlândia)
+    whatsapp: "18582437162",            // digits only, with country code (1 = US)
     email: "julian.edward.reyes@gmail.com",
     foundingSpots: 10,                  // founding-student spots left
   };
