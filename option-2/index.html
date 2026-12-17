@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Class — Inglês com método e elegância</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #f6f1e7; --paper: #fbf8f2; --ink: #1f2a44; --muted: #5d6478; --accent: #b4532a; --line: #ddd3c1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; }
+  h1, h2, h3, .serif { font-family: Fraunces, Georgia, serif; font-weight: 300; letter-spacing: -0.01em; line-height: 1.1; }
+  em { font-style: italic; color: var(--accent); }
+  a { color: inherit; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  .eyebrow { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  .btn { display: inline-block; padding: 16px 32px; text-decoration: none; font-weight: 500; font-size: 15px; letter-spacing: .02em; transition: background .2s, color .2s; }
+  .btn-dark { background: var(--ink); color: var(--bg); }
+  .btn-dark:hover { background: var(--accent); }
+  .link { text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; font-weight: 500; }
+  .link:hover { color: var(--accent); border-color: var(--accent); }
+
+  nav { border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 84px; }
+  .logo { font-family: Fraunces; font-size: 26px; text-decoration: none; }
+  .logo i { color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 40px; font-size: 14px; }
+  nav ul a { text-decoration: none; color: var(--muted); }
+  nav ul a:hover { color: var(--ink); }
+
+  .hero { padding: 96px 0 80px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 80px; align-items: end; }
+  .hero h1 { font-size: clamp(52px, 7.5vw, 112px); margin-top: 24px; }
+  .hero-side p { font-size: 18px; color: var(--muted); margin-bottom: 32px; }
+  .hero-side .actions { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+
+  .figure { margin-top: 72px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr); }
+  .figure div { padding: 32px 24px; border-right: 1px solid var(--line); }
+  .figure div:last-child { border-right: 0; }
+  .figure b { font-family: Fraunces; font-weight: 300; font-size: 48px; display: block; line-height: 1; }
+  .figure span { color: var(--muted); font-size: 14px; }
+
+  section { padding: 120px 0; }
+  .split { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; }
+  .split h2 { font-size: clamp(38px, 4.5vw, 60px); margin-top: 16px; }
+  .split .intro { color: var(--muted); margin-top: 24px; }
+
+  .lv { display: grid; grid-template-columns: 80px 1fr auto; gap: 32px; padding: 40px 0; border-top: 1px solid var(--line); align-items: start; }
+  .lv:last-child { border-bottom: 1px solid var(--line); }
+  .lv .num { font-family: Fraunces; font-size: 48px; font-weight: 300; color: var(--accent); line-height: 1; }
+  .lv h3 { font-size: 34px; margin-bottom: 4px; }
+  .lv .cefr { font-size: 13px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+  .lv p { color: var(--muted); margin-top: 14px; max-width: 520px; }
+  .lv .topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .lv .topics span { border: 1px solid var(--line); padding: 4px 12px; font-size: 13px; border-radius: 999px; background: var(--paper); }
+  .lv .arrow { font-family: Fraunces; font-size: 32px; text-decoration: none; transition: transform .2s; }
+  .lv:hover .arrow { transform: translateX(8px); color: var(--accent); }
+
+  .quote-band { background: var(--ink); color: var(--bg); text-align: center; padding: 140px 0; }
+  .quote-band blockquote { font-family: Fraunces; font-size: clamp(32px, 4.4vw, 58px); font-weight: 300; font-style: italic; max-width: 980px; margin: 0 auto; line-height: 1.2; }
+  .quote-band cite { display: block; margin-top: 32px; font-style: normal; font-size: 14px; letter-spacing: .15em; text-transform: uppercase; opacity: .7; }
+
+  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 64px; }
+  .principle { border-top: 2px solid var(--ink); padding-top: 24px; }
+  .principle h3 { font-size: 26px; margin-bottom: 12px; }
+  .principle p { color: var(--muted); }
+
+  .tests { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 64px; }
+  .test { background: var(--paper); padding: 48px; }
+  .test p { font-family: Fraunces; font-size: 24px; font-weight: 300; line-height: 1.4; }
+  .test footer { margin-top: 24px; font-size: 14px; color: var(--muted); }
+  .test footer b { color: var(--ink); font-weight: 600; }
+
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); margin-top: 64px; }
+  .plan { padding: 48px 40px; border-right: 1px solid var(--line); background: var(--paper); }
+  .plan:last-child { border-right: 0; }
+  .plan.feat { background: var(--ink); color: var(--bg); }
+  .plan.feat .muted { color: #b9bfcf; }
+  .plan h3 { font-size: 28px; }
+  .plan .price { font-family: Fraunces; font-size: 56px; font-weight: 300; margin: 24px 0 4px; }
+  .plan .price small { font-size: 16px; font-family: Inter; }
+  .muted { color: var(--muted); }
+  .plan ul { list-style: none; margin: 28px 0 36px; }
+  .plan li { padding: 10px 0; border-top: 1px solid rgba(128,128,128,.25); font-size: 15px; }
+  .plan.feat .btn-dark { background: var(--accent); }
+  .plan.feat .btn-dark:hover { background: var(--bg); color: var(--ink); }
+
+  .contact { background: var(--paper); border-top: 1px solid var(--line); }
+  .contact .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .contact h2 { font-size: clamp(44px, 6vw, 80px); }
+  form { display: grid; gap: 20px; }
+  label { font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+  input, select { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--ink); padding: 12px 0; font: inherit; font-size: 17px; color: var(--ink); outline: none; }
+  input:focus, select:focus { border-color: var(--accent); }
+  form button { border: 0; cursor: pointer; justify-self: start; margin-top: 12px; }
+
+  .site-foot { padding: 40px 0; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+  .site-foot .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 900px) {
+    nav ul { display: none; }
+    .hero .wrap, .split, .contact .wrap, .tests { grid-template-columns: 1fr; gap: 40px; }
+    .figure { grid-template-columns: 1fr 1fr; }
+    .figure div:nth-child(2) { border-right: 0; }
+    .principles, .plans { grid-template-columns: 1fr; }
+    .plan { border-right: 0; border-bottom: 1px solid var(--line); }
+    .lv { grid-template-columns: 56px 1fr; }
+    .lv .arrow { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">English <i>Class</i></a>
+    <ul>
+      <li><a href="#niveis">Níveis</a></li>
+      <li><a href="#metodo">Método</a></li>
+      <li><a href="#planos">Planos</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a class="btn btn-dark" href="#contato">Agendar aula</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Aulas de inglês online · Brasil</div>
+      <h1>Inglês que <em>abre portas.</em></h1>
+    </div>
+    <div class="hero-side">
+      <p>Aulas personalizadas para brasileiros que querem falar inglês com clareza e confiança — do primeiro "hello" à reunião com clientes internacionais.</p>
+      <div class="actions">
+        <a class="btn btn-dark" href="#contato">Aula experimental gratuita</a>
+        <a class="link" href="#niveis">Conheça os níveis</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="figure">
+      <div><b>500+</b><span>alunos formados</span></div>
+      <div><b>3</b><span>níveis, do A1 ao C2</span></div>
+      <div><b>1:1</b><span>ou turmas pequenas</span></div>
+      <div><b>100%</b><span>online e ao vivo</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="niveis" style="padding-top:60px">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">Os níveis</div>
+      <h2>Comece de onde <em>você está.</em></h2>
+      <p class="intro">Cada aluno passa por uma avaliação inicial gratuita. Assim, você nunca perde tempo com o que já sabe.</p>
+    </div>
+    <div>
+      <div class="lv">
+        <div class="num">I</div>
+        <div>
+          <div class="cefr">A1 – A2 · Beginner</div>
+          <h3>Iniciante</h3>
+          <p>Construa uma base sólida: pronúncia, vocabulário essencial e as estruturas que você vai usar todos os dias. Explicações em português sempre que necessário.</p>
+          <div class="topics"><span>Pronúncia</span><span>Vocabulário essencial</span><span>Apresentações</span><span>Viagens</span></div>
+        </div>
+        <a class="arrow" href="#contato" aria-label="Agendar nível iniciante">→</a>
+      </div>
+      <div class="lv">
+        <div class="num">II</div>
+        <div>
+          <div class="cefr">B1 – B2 · Intermediate</div>
+          <h3>Intermediário</h3>
+          <p>Transforme o que você entende em fala. Muita conversação, expressões naturais e prática com conteúdos reais.</p>
+          <div class="topics"><span>Conversação</span><span>Phrasal verbs</span><span>Listening</span><span>Escrita</span></div>
+        </div>
+        <a class="arrow" href="#contato" aria-label="Agendar nível intermediário">→</a>
+      </div>
+      <div class="lv">
+        <div class="num">III</div>
+        <div>
+          <div class="cefr">C1 – C2 · Advanced</div>
+          <h3>Avançado</h3>
+          <p>Refine sua fluência para o mundo profissional e acadêmico. Nuance, precisão e naturalidade.</p>
+          <div class="topics"><span>Business English</span><span>Entrevistas</span><span>Apresentações</span><span>TOEFL · IELTS</span></div>
+        </div>
+        <a class="arrow" href="#contato" aria-label="Agendar nível avançado">→</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="quote-band">
+  <div class="wrap">
+    <blockquote>"The limits of my language mean the limits of my world."</blockquote>
+    <cite>Ludwig Wittgenstein</cite>
+  </div>
+</div>
+
+<section id="metodo">
+  <div class="wrap">
+    <div class="eyebrow">O método</div>
+    <h2 style="font-size:clamp(38px,4.5vw,60px);margin-top:16px;max-width:760px">Pensado para quem <em>pensa em português.</em></h2>
+    <div class="principles">
+      <div class="principle"><h3>Erros comuns, resolvidos</h3><p>Focamos nas armadilhas típicas de brasileiros: falsos cognatos, o som do "th", as preposições e muito mais.</p></div>
+      <div class="principle"><h3>Conversação desde o dia 1</h3><p>Você fala na primeira aula. A gramática vem a serviço da comunicação, nunca o contrário.</p></div>
+      <div class="principle"><h3>Seus objetivos, seu roteiro</h3><p>Viagem, carreira, intercâmbio ou prova: o conteúdo é montado em torno do que importa para você.</p></div>
+    </div>
+    <div class="tests">
+      <div class="test"><p>"Depois de anos estudando sozinho, finalmente consegui conduzir reuniões em inglês sem ensaiar cada frase."</p><footer><b>Eduardo</b> · Gerente de projetos, Curitiba</footer></div>
+      <div class="test"><p>"Comecei do zero aos 52 anos. As aulas são pacientes, claras e muito agradáveis."</p><footer><b>Lúcia</b> · Aposentada, Porto Alegre</footer></div>
+    </div>
+  </div>
+</section>
+
+<section id="planos" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">Planos</div>
+    <h2 style="font-size:clamp(38px,4.5vw,60px);margin-top:16px">Investimento</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Turma</h3>
+        <p class="muted">Até 6 alunos do mesmo nível</p>
+        <div class="price">R$ 249<small>/mês</small></div>
+        <ul><li>2 aulas por semana</li><li>Material digital incluso</li><li>Grupo de prática</li></ul>
+        <a class="btn btn-dark" href="#contato">Escolher</a>
+      </div>
+      <div class="plan feat">
+        <h3>Particular</h3>
+        <p class="muted">Aulas 1:1 personalizadas</p>
+        <div class="price">R$ 499<small>/mês</small></div>
+        <ul><li>2 aulas por semana</li><li>Horário flexível</li><li>Plano 100% personalizado</li><li>Suporte pelo WhatsApp</li></ul>
+        <a class="btn btn-dark" href="#contato">Escolher</a>
+      </div>
+      <div class="plan">
+        <h3>Intensivo</h3>
+        <p class="muted">Para prazos curtos</p>
+        <div class="price">R$ 899<small>/mês</small></div>
+        <ul><li>4 aulas por semana</li><li>Simulados de entrevista e provas</li><li>Feedback escrito semanal</li></ul>
+        <a class="btn btn-dark" href="#contato">Escolher</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Primeira aula gratuita</div>
+      <h2 style="margin-top:16px">Shall we <em>begin?</em></h2>
+      <p class="muted" style="margin-top:20px;font-size:18px">Preencha o formulário e entraremos em contato em até 24 horas para agendar sua aula experimental.</p>
+    </div>
+    <form onsubmit="event.preventDefault(); this.innerHTML='<p class=serif style=font-size:28px>Obrigado! Entraremos em contato em breve.</p>';">
+      <div><label for="n">Nome</label><input id="n" required></div>
+      <div><label for="w">WhatsApp</label><input id="w" type="tel" placeholder="(11) 90000-0000" required></div>
+      <div><label for="l">Seu nível</label>
+        <select id="l"><option>Não sei ainda</option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select>
+      </div>
+      <button class="btn btn-dark" type="submit">Quero minha aula grátis</button>
+    </form>
+  </div>
+</section>
+
+<div class="site-foot">
+  <div class="wrap">
+    <span>© 2026 English Class</span>
+    <span>Instagram · WhatsApp · E-mail</span>
+  </div>
+</div>
+
+</body>
+</html>

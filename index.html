@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Class — Escolha um design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, system-ui, sans-serif; background: #f4f4f5; color: #18181b; min-height: 100vh; padding: 64px 24px; }
+  h1 { text-align: center; font-size: clamp(28px, 4vw, 44px); font-weight: 800; letter-spacing: -0.02em; }
+  p.sub { text-align: center; color: #52525b; margin: 12px 0 48px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+  a.card { display: block; text-decoration: none; color: inherit; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.08); transition: transform .2s, box-shadow .2s; }
+  a.card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.12); }
+  .swatch { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; }
+  .s1 { background: linear-gradient(135deg, #00a859 0%, #ffcc29 100%); color: #06301c; }
+  .s2 { background: #f6f1e7; color: #1f2a44; font-family: Georgia, serif; font-style: italic; font-weight: 400; }
+  .s3 { background: radial-gradient(circle at 30% 30%, #7c3aed, #0b0b14 70%); color: #fff; }
+  .info { padding: 20px 24px 24px; }
+  .info h2 { font-size: 18px; margin-bottom: 6px; }
+  .info p { color: #52525b; font-size: 14px; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <h1>English Class — 3 opções de landing page</h1>
+  <p class="sub">Clique em uma opção para ver a página completa.</p>
+  <div class="grid">
+    <a class="card" href="option-1/">
+      <div class="swatch s1">Opção 1</div>
+      <div class="info"><h2>Tropical &amp; Vibrante</h2><p>Cores do Brasil, tipografia grande e divertida. Energia alta, ótimo para público jovem e redes sociais.</p></div>
+    </a>
+    <a class="card" href="option-2/">
+      <div class="swatch s2">Opção 2</div>
+      <div class="info"><h2>Elegante &amp; Editorial</h2><p>Visual limpo e premium, com fontes serifadas. Passa confiança para profissionais e aulas particulares.</p></div>
+    </a>
+    <a class="card" href="option-3/">
+      <div class="swatch s3">Opção 3</div>
+      <div class="info"><h2>Moderno &amp; Tech</h2><p>Modo escuro com gradientes e um quiz de nível interativo. Sensação de app / plataforma online.</p></div>
+    </a>
+  </div>
+</body>
+</html>
