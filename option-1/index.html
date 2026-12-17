@@ -100,6 +100,26 @@
   .av { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font-weight: 700; }
   .who small { color: var(--muted); display: block; line-height: 1.2; }
 
+
+  /* Pricing */
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+  .plan { border: 2px solid var(--ink); border-radius: 28px; padding: 36px 32px; background: #fff; display: flex; flex-direction: column; position: relative; }
+  .plan.pop { background: var(--green); color: #fff; box-shadow: 8px 8px 0 var(--ink); transform: translateY(-8px); }
+  .plan .ribbon { position: absolute; top: -16px; left: 50%; transform: translateX(-50%) rotate(-2deg); background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; padding: 4px 16px; font-weight: 700; font-size: 13px; white-space: nowrap; }
+  .plan h3 { font-size: 28px; }
+  .plan .sub { opacity: .75; }
+  .plan .price { font-family: "Bricolage Grotesque"; font-size: 52px; font-weight: 800; margin: 20px 0 0; line-height: 1; }
+  .plan .price small { font-size: 18px; font-weight: 500; }
+  .plan .alt { font-size: 14px; opacity: .75; margin-top: 6px; min-height: 22px; }
+  .plan ul { list-style: none; margin: 24px 0 28px; flex: 1; }
+  .plan li { padding: 8px 0; border-top: 1px dashed rgba(0,0,0,.2); }
+  .plan.pop li { border-color: rgba(255,255,255,.35); }
+  .plan li::before { content: "✓ "; font-weight: 700; color: var(--green); }
+  .plan.pop li::before { color: var(--yellow); }
+  .plan .btn { justify-content: center; }
+  .plan.pop .btn { background: var(--yellow); color: var(--ink); }
+  .note { text-align: center; color: var(--muted); margin-top: 32px; font-size: 15px; }
+
   /* FAQ */
   .faq { max-width: 760px; margin: 0 auto; }
   details { border: 2px solid var(--ink); border-radius: 20px; padding: 20px 24px; margin-bottom: 14px; background: #fff; }
@@ -120,7 +140,8 @@
 
   @media (max-width: 900px) {
     nav ul { display: none; }
-    .hero .wrap, .levels, .tests { grid-template-columns: 1fr; }
+    .hero .wrap, .levels, .tests, .plans { grid-template-columns: 1fr; }
+    .plan.pop { transform: none; }
     .steps { grid-template-columns: 1fr 1fr; }
     .hero-art { height: 400px; }
   }
@@ -136,6 +157,7 @@
       <li><a href="#niveis">Níveis</a></li>
       <li><a href="#metodo">Método</a></li>
       <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#planos">Planos</a></li>
       <li><a href="#faq">Dúvidas</a></li>
     </ul>
     <a class="btn btn-primary" href="#contato">Aula grátis</a>
@@ -259,6 +281,43 @@
         <div class="who"><div class="av" style="background:#e5ebff">C</div><div><b>Camila</b><small>Recife · Avançado</small></div></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="planos" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Planos &amp; preços</h2>
+      <p>Aulas com professor nativo dos EUA 🇺🇸. Pagamento mensal via Pix ou cartão, sem fidelidade.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Turma</h3>
+        <p class="sub">4 a 6 alunos do mesmo nível</p>
+        <div class="price">R$399<small>/mês</small></div>
+        <div class="alt"></div>
+        <ul><li>2 aulas por semana (50 min)</li><li>Material digital incluso</li><li>Grupo de prática no WhatsApp</li><li>Ideal para iniciantes e intermediários</li></ul>
+        <a class="btn btn-ghost" href="#contato">Quero entrar na turma</a>
+      </div>
+      <div class="plan pop">
+        <span class="ribbon">⭐ Mais escolhido</span>
+        <h3>Particular</h3>
+        <p class="sub">Aulas 1:1 só para você</p>
+        <div class="price">R$1.290<small>/mês</small></div>
+        <div class="alt">ou R$180 por aula avulsa</div>
+        <ul><li>8 aulas individuais por mês</li><li>Horário flexível</li><li>Plano 100% personalizado</li><li>Suporte pelo WhatsApp</li></ul>
+        <a class="btn" href="#contato">Quero aulas particulares</a>
+      </div>
+      <div class="plan">
+        <h3>Business &amp; Provas</h3>
+        <p class="sub">Carreira, entrevistas e exames</p>
+        <div class="price">R$260<small>/aula</small></div>
+        <div class="alt">pacotes com desconto disponíveis</div>
+        <ul><li>Business English e reuniões</li><li>Simulados de entrevista</li><li>Preparação TOEFL · IELTS</li><li>Feedback escrito semanal</li></ul>
+        <a class="btn btn-ghost" href="#contato">Falar sobre meu objetivo</a>
+      </div>
+    </div>
+    <p class="note">🎁 A primeira aula experimental é sempre grátis, em qualquer plano.</p>
   </div>
 </section>
 

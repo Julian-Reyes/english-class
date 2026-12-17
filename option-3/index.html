@@ -100,6 +100,22 @@
   .feat h3 { font-size: 19px; margin-bottom: 8px; }
   .feat p { color: var(--muted); font-size: 14px; }
 
+
+  /* Pricing */
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+  .plan { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 34px; display: flex; flex-direction: column; position: relative; }
+  .plan.pop { border: 1px solid transparent; background: linear-gradient(var(--panel), var(--panel)) padding-box, var(--grad) border-box; box-shadow: 0 0 60px rgba(139,92,246,.25); }
+  .plan .tagp { position: absolute; top: 18px; right: 18px; font-size: 12px; font-weight: 600; background: var(--grad); color: #0b0b14; padding: 4px 10px; border-radius: 999px; }
+  .plan h3 { font-size: 24px; }
+  .plan .sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .plan .price { font-family: "Space Grotesk"; font-size: 48px; font-weight: 700; margin-top: 22px; line-height: 1; }
+  .plan .price small { font-size: 16px; color: var(--muted); font-weight: 500; }
+  .plan .alt { color: var(--muted); font-size: 13px; margin-top: 8px; min-height: 20px; }
+  .plan ul { list-style: none; margin: 24px 0 30px; display: grid; gap: 10px; font-size: 15px; flex: 1; }
+  .plan li::before { content: "✓ "; color: var(--lime); }
+  .plan .btn { justify-content: center; }
+  .pnote { text-align: center; color: var(--muted); font-size: 14px; margin-top: 28px; }
+
   .tests { columns: 3; column-gap: 18px; }
   .test { break-inside: avoid; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px; margin-bottom: 18px; }
   .test p { font-size: 15px; }
@@ -119,7 +135,7 @@
 
   @media (max-width: 900px) {
     nav ul { display: none; }
-    .levels, .mock-body { grid-template-columns: 1fr; }
+    .levels, .mock-body, .plans { grid-template-columns: 1fr; }
     .features { grid-template-columns: 1fr 1fr; }
     .tests { columns: 1; }
     .quiz { padding: 28px; }
@@ -136,6 +152,7 @@
       <li><a href="#niveis">Níveis</a></li>
       <li><a href="#teste">Teste de nível</a></li>
       <li><a href="#recursos">Recursos</a></li>
+      <li><a href="#planos">Planos</a></li>
       <li><a href="#alunos">Alunos</a></li>
     </ul>
     <a class="btn btn-glow" href="#comecar">Começar grátis</a>
@@ -235,6 +252,44 @@
       <div class="feat reveal"><div class="ic">📈</div><h3>Progresso visível</h3><p>Avaliações mensais e relatório do seu avanço no CEFR.</p></div>
       <div class="feat reveal"><div class="ic">🕐</div><h3>Horários flexíveis</h3><p>Manhã, tarde, noite ou fim de semana — no horário de Brasília.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="planos" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="k">// Planos</div>
+      <h2>Escolha seu plano.</h2>
+      <p>Todas as aulas com professor nativo dos EUA 🇺🇸. Pix ou cartão, sem fidelidade.</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Turma</h3>
+        <div class="sub">4 a 6 alunos do mesmo nível</div>
+        <div class="price">R$399<small>/mês</small></div>
+        <div class="alt"></div>
+        <ul><li>2 aulas por semana · 50 min</li><li>Material digital incluso</li><li>Desafios diários no WhatsApp</li><li>Relatório de progresso mensal</li></ul>
+        <a class="btn" href="#comecar">Entrar na turma</a>
+      </div>
+      <div class="plan pop reveal">
+        <span class="tagp">Mais escolhido</span>
+        <h3>Particular</h3>
+        <div class="sub">Aulas 1:1 personalizadas</div>
+        <div class="price">R$1.290<small>/mês</small></div>
+        <div class="alt">ou R$180 por aula avulsa</div>
+        <ul><li>8 aulas individuais por mês</li><li>Horário flexível</li><li>Plano 100% personalizado</li><li>Suporte direto pelo WhatsApp</li></ul>
+        <a class="btn btn-glow" href="#comecar">Começar agora</a>
+      </div>
+      <div class="plan reveal">
+        <h3>Business &amp; Provas</h3>
+        <div class="sub">Carreira, entrevistas e exames</div>
+        <div class="price">R$260<small>/aula</small></div>
+        <div class="alt">pacotes com desconto disponíveis</div>
+        <ul><li>Business English e reuniões</li><li>Simulados de entrevista</li><li>TOEFL · IELTS · Cambridge</li><li>Feedback escrito semanal</li></ul>
+        <a class="btn" href="#comecar">Falar sobre meu objetivo</a>
+      </div>
+    </div>
+    <p class="pnote reveal">🎁 Primeira aula experimental grátis em qualquer plano.</p>
   </div>
 </section>
 
