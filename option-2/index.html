@@ -1,13 +1,16 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-lang="pt" data-title-pt="English Class — Inglês com professor nativo dos EUA" data-title-en="English Class — English with a native US teacher">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>English Class — Inglês com método e elegância</title>
+<title>English Class — Inglês com professor nativo dos EUA</title>
+<script>(function(){var q=new URLSearchParams(location.search).get("lang"),s;try{s=localStorage.getItem("lang")}catch(e){}var l=q||s||((navigator.language||"").toLowerCase().indexOf("en")===0?"en":"pt");document.documentElement.dataset.lang=l==="en"?"en":"pt";})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
 <style>
-  :root { --bg: #f6f1e7; --paper: #fbf8f2; --ink: #1f2a44; --muted: #5d6478; --accent: #b4532a; --line: #ddd3c1; }
+  :root { --bg: #f6f1e7; --paper: #fbf8f2; --ink: #1f2a44; --muted: #5d6478; --accent: #b4532a; --line: #ddd3c1; --lt-on-bg: #1f2a44; --lt-on-fg: #f6f1e7; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; }
@@ -16,33 +19,39 @@
   a { color: inherit; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
   .eyebrow { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
-  .btn { display: inline-block; padding: 16px 32px; text-decoration: none; font-weight: 500; font-size: 15px; letter-spacing: .02em; transition: background .2s, color .2s; }
+  .btn { display: inline-block; padding: 16px 32px; text-decoration: none; font: inherit; font-weight: 500; font-size: 15px; letter-spacing: .02em; transition: background .2s, color .2s, border-color .2s; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
   .btn-dark { background: var(--ink); color: var(--bg); }
-  .btn-dark:hover { background: var(--accent); }
+  .btn-dark:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
   .link { text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; font-weight: 500; }
   .link:hover { color: var(--accent); border-color: var(--accent); }
+  .h2 { font-size: clamp(38px, 4.5vw, 60px); margin-top: 16px; }
+
+  .fbar { background: var(--ink); color: var(--bg); text-align: center; font-size: 13px; letter-spacing: .04em; padding: 10px 16px; }
+  .fbar a { color: #e9a27f; margin-left: 8px; }
 
   nav { border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 84px; }
-  .logo { font-family: Fraunces; font-size: 26px; text-decoration: none; }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 84px; gap: 16px; }
+  .logo { font-family: Fraunces; font-size: 26px; text-decoration: none; white-space: nowrap; }
   .logo i { color: var(--accent); }
-  nav ul { list-style: none; display: flex; gap: 40px; font-size: 14px; }
+  nav ul { list-style: none; display: flex; gap: 32px; font-size: 14px; }
   nav ul a { text-decoration: none; color: var(--muted); }
   nav ul a:hover { color: var(--ink); }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
 
   .hero { padding: 96px 0 80px; }
-  .hero .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 80px; align-items: end; }
+  .hero .wrap.top { display: grid; grid-template-columns: 1.4fr 1fr; gap: 80px; align-items: end; }
   .hero h1 { font-size: clamp(52px, 7.5vw, 112px); margin-top: 24px; }
   .hero-side p { font-size: 18px; color: var(--muted); margin-bottom: 32px; }
   .hero-side .actions { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
-
   .figure { margin-top: 72px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr); }
   .figure div { padding: 32px 24px; border-right: 1px solid var(--line); }
   .figure div:last-child { border-right: 0; }
-  .figure b { font-family: Fraunces; font-weight: 300; font-size: 48px; display: block; line-height: 1; }
+  .figure b { font-family: Fraunces; font-weight: 300; font-size: 40px; display: block; line-height: 1.1; }
   .figure span { color: var(--muted); font-size: 14px; }
 
   section { padding: 120px 0; }
+  .pt0 { padding-top: 0; }
   .split { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; }
   .split h2 { font-size: clamp(38px, 4.5vw, 60px); margin-top: 16px; }
   .split .intro { color: var(--muted); margin-top: 24px; }
@@ -58,94 +67,163 @@
   .lv .arrow { font-family: Fraunces; font-size: 32px; text-decoration: none; transition: transform .2s; }
   .lv:hover .arrow { transform: translateX(8px); color: var(--accent); }
 
+  /* About */
+  .about { display: grid; grid-template-columns: 1fr 1.3fr; gap: 96px; align-items: center; }
+  .portrait { aspect-ratio: 4/5; background: #e9e0cf; position: relative; display: grid; place-items: center; overflow: hidden; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .portrait .mono { font-family: Fraunces; font-style: italic; font-weight: 300; font-size: 220px; color: var(--accent); }
+  .portrait-cap { margin-top: 14px; font-size: 13px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; display: flex; justify-content: space-between; }
+  .about h2 { font-size: clamp(42px, 5vw, 68px); margin: 16px 0 28px; }
+  .about p { color: var(--muted); font-size: 18px; margin-bottom: 18px; }
+  .about .sig { font-family: Fraunces; font-style: italic; font-size: 30px; color: var(--ink); margin-top: 28px; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--line); margin-top: 32px; }
+  .facts div { padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .facts div small { display: block; color: var(--muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+
   .quote-band { background: var(--ink); color: var(--bg); text-align: center; padding: 140px 0; }
   .quote-band blockquote { font-family: Fraunces; font-size: clamp(32px, 4.4vw, 58px); font-weight: 300; font-style: italic; max-width: 980px; margin: 0 auto; line-height: 1.2; }
   .quote-band cite { display: block; margin-top: 32px; font-style: normal; font-size: 14px; letter-spacing: .15em; text-transform: uppercase; opacity: .7; }
+
+  /* Level test */
+  .test-wrap { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; align-items: start; }
+  .lt-box { background: var(--paper); border: 1px solid var(--line); padding: 48px; min-height: 420px; }
+  .lt-progress { display: flex; gap: 4px; margin-bottom: 28px; }
+  .lt-progress i { flex: 1; height: 2px; background: var(--line); }
+  .lt-progress i.on { background: var(--accent); }
+  .lt-label { font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+  .lt-q { font-family: Fraunces; font-weight: 300; font-size: 36px; line-height: 1.25; margin: 14px 0 30px; }
+  .lt-opts { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .lt-opt { text-align: left; padding: 18px 4px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 18px; cursor: pointer; transition: padding .2s, color .2s; }
+  .lt-opt:hover { padding-left: 16px; color: var(--accent); }
+  .lt-opt.correct, .lt-opt.wrong { padding-left: 16px; }
+  .lt-result { text-align: center; padding-top: 20px; }
+  .lt-badge { font-family: Fraunces; font-style: italic; font-weight: 300; font-size: 72px; color: var(--accent); margin-top: 10px; line-height: 1.1; }
+  .lt-cefr { letter-spacing: .2em; font-size: 13px; text-transform: uppercase; }
+  .lt-desc { color: var(--muted); margin: 16px auto 30px; max-width: 440px; }
+
+  /* Tips */
+  .tips { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); margin-top: 64px; }
+  .tip { padding: 36px 32px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); }
+  .tip .n { font-family: Fraunces; color: var(--accent); font-size: 14px; letter-spacing: .1em; }
+  .tip .no { font-family: Fraunces; font-size: 22px; color: var(--muted); text-decoration: line-through; text-decoration-color: var(--accent); margin-top: 14px; }
+  .tip .yes { font-family: Fraunces; font-size: 24px; font-style: italic; margin: 6px 0 16px; }
+  .tip p { color: var(--muted); font-size: 15px; }
+  .tip p b { color: var(--ink); font-weight: 600; }
 
   .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 64px; }
   .principle { border-top: 2px solid var(--ink); padding-top: 24px; }
   .principle h3 { font-size: 26px; margin-bottom: 12px; }
   .principle p { color: var(--muted); }
 
-  .tests { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 64px; }
-  .test { background: var(--paper); padding: 48px; }
-  .test p { font-family: Fraunces; font-size: 24px; font-weight: 300; line-height: 1.4; }
-  .test footer { margin-top: 24px; font-size: 14px; color: var(--muted); }
-  .test footer b { color: var(--ink); font-weight: 600; }
-
-  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); margin-top: 64px; }
-  .plan { padding: 48px 40px; border-right: 1px solid var(--line); background: var(--paper); }
+  /* Pricing */
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); margin-top: 64px; }
+  .plan { padding: 48px 40px; border-right: 1px solid var(--line); background: var(--paper); display: flex; flex-direction: column; }
   .plan:last-child { border-right: 0; }
   .plan.feat { background: var(--ink); color: var(--bg); }
   .plan.feat .muted { color: #b9bfcf; }
   .plan h3 { font-size: 28px; }
   .plan .price { font-family: Fraunces; font-size: 56px; font-weight: 300; margin: 24px 0 4px; }
   .plan .price small { font-size: 16px; font-family: Inter; }
+  .plan .fp { font-size: 13px; color: var(--accent); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 8px 0; margin-top: 12px; }
+  .plan.feat .fp { color: #e9a27f; border-color: rgba(255,255,255,.2); }
   .muted { color: var(--muted); }
-  .plan ul { list-style: none; margin: 28px 0 36px; }
+  .plan ul { list-style: none; margin: 28px 0 36px; flex: 1; }
   .plan li { padding: 10px 0; border-top: 1px solid rgba(128,128,128,.25); font-size: 15px; }
-  .plan.feat .btn-dark { background: var(--accent); }
-  .plan.feat .btn-dark:hover { background: var(--bg); color: var(--ink); }
+  .plan .btn { text-align: center; }
+  .plan.feat .btn { border-color: var(--bg); color: var(--bg); }
+  .plan.feat .btn-dark { background: var(--accent); border-color: var(--accent); }
+
+  /* Founding */
+  .founding { border: 1px solid var(--ink); padding: 72px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 72px; background: var(--paper); position: relative; }
+  .founding::before { content: ""; position: absolute; inset: 10px; border: 1px solid var(--line); pointer-events: none; }
+  .founding h2 { font-size: clamp(40px, 5vw, 64px); margin: 16px 0 24px; }
+  .founding p { color: var(--muted); font-size: 17px; }
+  .spots { font-family: Fraunces; font-style: italic; font-size: 24px; color: var(--accent); margin: 24px 0; }
+  .perks { list-style: none; border-top: 1px solid var(--line); align-self: center; }
+  .perks li { padding: 22px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 48px 1fr; }
+  .perks .n { font-family: Fraunces; color: var(--accent); font-size: 22px; }
+  .perks b { font-family: Fraunces; font-weight: 500; font-size: 22px; display: block; }
+  .perks small { color: var(--muted); font-size: 15px; }
 
   .contact { background: var(--paper); border-top: 1px solid var(--line); }
   .contact .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
   .contact h2 { font-size: clamp(44px, 6vw, 80px); }
+  .direct { margin-top: 32px; display: grid; gap: 10px; font-size: 16px; }
+  .direct a { text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 10px; display: flex; justify-content: space-between; }
+  .direct a:hover { color: var(--accent); }
   form { display: grid; gap: 20px; }
   label { font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
-  input, select { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--ink); padding: 12px 0; font: inherit; font-size: 17px; color: var(--ink); outline: none; }
+  input, select { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--ink); padding: 12px 0; font: inherit; font-size: 17px; color: var(--ink); outline: none; border-radius: 0; }
   input:focus, select:focus { border-color: var(--accent); }
-  form button { border: 0; cursor: pointer; justify-self: start; margin-top: 12px; }
+  form button { justify-self: start; margin-top: 12px; }
+  .form-note { font-size: 13px; color: var(--muted); }
 
   .site-foot { padding: 40px 0; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
   .site-foot .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .site-foot a { text-decoration: none; } .site-foot a:hover { color: var(--accent); }
 
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     nav ul { display: none; }
-    .hero .wrap, .split, .contact .wrap, .tests { grid-template-columns: 1fr; gap: 40px; }
+    .hero .wrap.top, .split, .contact .wrap, .about, .test-wrap, .founding { grid-template-columns: 1fr; gap: 40px; }
     .figure { grid-template-columns: 1fr 1fr; }
     .figure div:nth-child(2) { border-right: 0; }
-    .principles, .plans { grid-template-columns: 1fr; }
+    .principles, .plans, .tips { grid-template-columns: 1fr; }
     .plan { border-right: 0; border-bottom: 1px solid var(--line); }
     .lv { grid-template-columns: 56px 1fr; }
     .lv .arrow { display: none; }
+    .lt-box, .founding { padding: 32px; }
+    .about .portrait { max-width: 380px; }
   }
+  @media (max-width: 560px) { nav .btn { display: none; } .wrap { padding: 0 22px; } }
 </style>
 </head>
 <body>
+
+<div class="fbar">
+  <span lang="pt">Oferta de lançamento: alunos fundadores têm 20% de desconto nos 3 primeiros meses · restam <span data-spots>10</span> vagas</span>
+  <span lang="en">Launch offer: founding students get 20% off their first 3 months · <span data-spots>10</span> spots left</span>
+  <a href="#fundador"><span lang="pt">Saiba mais</span><span lang="en">Learn more</span></a>
+</div>
 
 <nav>
   <div class="wrap">
     <a class="logo" href="#">English <i>Class</i></a>
     <ul>
-      <li><a href="#niveis">Níveis</a></li>
-      <li><a href="#metodo">Método</a></li>
-      <li><a href="#planos">Planos</a></li>
-      <li><a href="#contato">Contato</a></li>
+      <li><a href="#niveis"><span lang="pt">Níveis</span><span lang="en">Levels</span></a></li>
+      <li><a href="#sobre"><span lang="pt">Sobre</span><span lang="en">About</span></a></li>
+      <li><a href="#teste"><span lang="pt">Teste de nível</span><span lang="en">Level test</span></a></li>
+      <li><a href="#dicas"><span lang="pt">Dicas</span><span lang="en">Tips</span></a></li>
+      <li><a href="#planos"><span lang="pt">Planos</span><span lang="en">Pricing</span></a></li>
     </ul>
-    <a class="btn btn-dark" href="#contato">Agendar aula</a>
+    <div class="nav-right">
+      <div class="lang-toggle" data-lang-toggle><button data-set="pt">PT</button><button data-set="en">EN</button></div>
+      <a class="btn btn-dark" href="#contato"><span lang="pt">Agendar aula</span><span lang="en">Book a class</span></a>
+    </div>
   </div>
 </nav>
 
 <header class="hero">
-  <div class="wrap">
+  <div class="wrap top">
     <div>
-      <div class="eyebrow">Aulas de inglês online · Brasil</div>
-      <h1>Inglês que <em>abre portas.</em></h1>
+      <div class="eyebrow"><span lang="pt">Aulas de inglês · Uberlândia &amp; online</span><span lang="en">English lessons · Uberlândia &amp; online</span></div>
+      <h1 lang="pt">Inglês que <em>abre portas.</em></h1>
+      <h1 lang="en">English that <em>opens doors.</em></h1>
     </div>
     <div class="hero-side">
-      <p>Aulas personalizadas para brasileiros que querem falar inglês com clareza e confiança — do primeiro "hello" à reunião com clientes internacionais.</p>
+      <p lang="pt">Aulas personalizadas com um professor nativo de San Diego, Califórnia, para brasileiros que querem falar inglês com clareza e confiança, do primeiro "hello" à reunião com clientes internacionais.</p>
+      <p lang="en">Personalized lessons with a native teacher from San Diego, California, for Brazilians who want to speak English with clarity and confidence, from the first "hello" to meetings with international clients.</p>
       <div class="actions">
-        <a class="btn btn-dark" href="#contato">Aula experimental gratuita</a>
-        <a class="link" href="#niveis">Conheça os níveis</a>
+        <a class="btn btn-dark" href="#contato"><span lang="pt">Aula experimental gratuita</span><span lang="en">Free trial lesson</span></a>
+        <a class="link" href="#teste"><span lang="pt">Faça o teste de nível</span><span lang="en">Take the level test</span></a>
       </div>
     </div>
   </div>
   <div class="wrap">
     <div class="figure">
-      <div><b>500+</b><span>alunos formados</span></div>
-      <div><b>3</b><span>níveis, do A1 ao C2</span></div>
-      <div><b>1:1</b><span>ou turmas pequenas</span></div>
-      <div><b>100%</b><span>online e ao vivo</span></div>
+      <div><b>San Diego</b><span lang="pt">professor nativo dos EUA</span><span lang="en">native US teacher</span></div>
+      <div><b>A1 – C2</b><span lang="pt">todos os níveis</span><span lang="en">every level</span></div>
+      <div><b>1:1</b><span lang="pt">ou turmas pequenas</span><span lang="en">or small groups</span></div>
+      <div><b>100%</b><span lang="pt">ao vivo</span><span lang="en">live</span></div>
     </div>
   </div>
 </header>
@@ -153,41 +231,77 @@
 <section id="niveis" style="padding-top:60px">
   <div class="wrap split">
     <div>
-      <div class="eyebrow">Os níveis</div>
-      <h2>Comece de onde <em>você está.</em></h2>
-      <p class="intro">Cada aluno passa por uma avaliação inicial gratuita. Assim, você nunca perde tempo com o que já sabe.</p>
+      <div class="eyebrow"><span lang="pt">Os níveis</span><span lang="en">The levels</span></div>
+      <h2 lang="pt">Comece de onde <em>você está.</em></h2>
+      <h2 lang="en">Start where <em>you are.</em></h2>
+      <p class="intro" lang="pt">Faça o teste de nível gratuito ou uma avaliação na aula experimental. Assim, você nunca perde tempo com o que já sabe.</p>
+      <p class="intro" lang="en">Take the free level test or get assessed in your trial lesson, so you never waste time on what you already know.</p>
     </div>
     <div>
       <div class="lv">
         <div class="num">I</div>
         <div>
           <div class="cefr">A1 – A2 · Beginner</div>
-          <h3>Iniciante</h3>
-          <p>Construa uma base sólida: pronúncia, vocabulário essencial e as estruturas que você vai usar todos os dias. Explicações em português sempre que necessário.</p>
-          <div class="topics"><span>Pronúncia</span><span>Vocabulário essencial</span><span>Apresentações</span><span>Viagens</span></div>
+          <h3><span lang="pt">Iniciante</span><span lang="en">Beginner</span></h3>
+          <p lang="pt">Construa uma base sólida: pronúncia, vocabulário essencial e as estruturas que você vai usar todos os dias. Explicações em português sempre que necessário.</p>
+          <p lang="en">Build a solid foundation: pronunciation, essential vocabulary and the structures you'll use every day. Explanations in Portuguese whenever needed.</p>
+          <div class="topics" lang="pt"><span>Pronúncia</span><span>Vocabulário essencial</span><span>Apresentações</span><span>Viagens</span></div>
+          <div class="topics" lang="en"><span>Pronunciation</span><span>Essential vocabulary</span><span>Introductions</span><span>Travel</span></div>
         </div>
-        <a class="arrow" href="#contato" aria-label="Agendar nível iniciante">→</a>
+        <a class="arrow" href="#contato" aria-label="Beginner">→</a>
       </div>
       <div class="lv">
         <div class="num">II</div>
         <div>
           <div class="cefr">B1 – B2 · Intermediate</div>
-          <h3>Intermediário</h3>
-          <p>Transforme o que você entende em fala. Muita conversação, expressões naturais e prática com conteúdos reais.</p>
-          <div class="topics"><span>Conversação</span><span>Phrasal verbs</span><span>Listening</span><span>Escrita</span></div>
+          <h3><span lang="pt">Intermediário</span><span lang="en">Intermediate</span></h3>
+          <p lang="pt">Transforme o que você entende em fala. Muita conversação, expressões naturais e prática com conteúdos reais.</p>
+          <p lang="en">Turn what you understand into speech. Lots of conversation, natural expressions and practice with real content.</p>
+          <div class="topics" lang="pt"><span>Conversação</span><span>Phrasal verbs</span><span>Listening</span><span>Escrita</span></div>
+          <div class="topics" lang="en"><span>Conversation</span><span>Phrasal verbs</span><span>Listening</span><span>Writing</span></div>
         </div>
-        <a class="arrow" href="#contato" aria-label="Agendar nível intermediário">→</a>
+        <a class="arrow" href="#contato" aria-label="Intermediate">→</a>
       </div>
       <div class="lv">
         <div class="num">III</div>
         <div>
           <div class="cefr">C1 – C2 · Advanced</div>
-          <h3>Avançado</h3>
-          <p>Refine sua fluência para o mundo profissional e acadêmico. Nuance, precisão e naturalidade.</p>
-          <div class="topics"><span>Business English</span><span>Entrevistas</span><span>Apresentações</span><span>TOEFL · IELTS</span></div>
+          <h3><span lang="pt">Avançado</span><span lang="en">Advanced</span></h3>
+          <p lang="pt">Refine sua fluência para o mundo profissional e acadêmico. Nuance, precisão e naturalidade.</p>
+          <p lang="en">Refine your fluency for professional and academic life. Nuance, precision and naturalness.</p>
+          <div class="topics"><span>Business English</span><span lang="pt">Entrevistas</span><span lang="en">Interviews</span><span lang="pt">Apresentações</span><span lang="en">Presentations</span><span>TOEFL · IELTS</span></div>
         </div>
-        <a class="arrow" href="#contato" aria-label="Agendar nível avançado">→</a>
+        <a class="arrow" href="#contato" aria-label="Advanced">→</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre" class="pt0">
+  <div class="wrap about">
+    <div>
+      <div class="portrait">
+        <!-- Replace the line below with: <img src="../assets/julian.jpg" alt="Julian"> -->
+        <span class="mono">J</span>
+      </div>
+      <div class="portrait-cap"><span>San Diego, CA</span><span>Uberlândia, MG</span></div>
+    </div>
+    <div>
+      <div class="eyebrow"><span lang="pt">Sobre o professor</span><span lang="en">About your teacher</span></div>
+      <h2>Hi, I'm <em>Julian.</em></h2>
+      <p lang="pt">Sou americano, nascido e criado em San Diego, na Califórnia, e moro em Uberlândia há alguns anos, ensinando inglês para brasileiros de todas as idades e níveis.</p>
+      <p lang="en">I'm American, born and raised in San Diego, California, and I've been living in Uberlândia for several years, teaching English to Brazilians of all ages and levels.</p>
+      <p lang="pt">Morando aqui, vi de perto onde os brasileiros mais travam: o som do "th", os falsos cognatos, a vergonha de errar. Minhas aulas são pensadas exatamente para isso, com calma, clareza e muita conversação real.</p>
+      <p lang="en">Living here, I've seen firsthand where Brazilians get stuck: the "th" sound, false friends, the fear of making mistakes. My lessons are designed around exactly that, with patience, clarity and plenty of real conversation.</p>
+      <p lang="pt">Comigo você aprende o inglês que os americanos realmente falam, e não só o do livro.</p>
+      <p lang="en">With me, you learn the English Americans really speak, not just textbook English.</p>
+      <div class="facts">
+        <div><small lang="pt">Origem</small><small lang="en">From</small>San Diego, California 🇺🇸</div>
+        <div><small lang="pt">Mora em</small><small lang="en">Lives in</small>Uberlândia, Minas Gerais 🇧🇷</div>
+        <div><small lang="pt">Sotaque</small><small lang="en">Accent</small><span lang="pt">Americano (Califórnia)</span><span lang="en">American (California)</span></div>
+        <div><small lang="pt">Aulas</small><small lang="en">Lessons</small><span lang="pt">Online, para todo o Brasil</span><span lang="en">Online, all over Brazil</span></div>
+      </div>
+      <div class="sig">— Julian</div>
     </div>
   </div>
 </section>
@@ -199,51 +313,110 @@
   </div>
 </div>
 
-<section id="metodo">
-  <div class="wrap">
-    <div class="eyebrow">O método</div>
-    <h2 style="font-size:clamp(38px,4.5vw,60px);margin-top:16px;max-width:760px">Pensado para quem <em>pensa em português.</em></h2>
-    <div class="principles">
-      <div class="principle"><h3>Erros comuns, resolvidos</h3><p>Focamos nas armadilhas típicas de brasileiros: falsos cognatos, o som do "th", as preposições e muito mais.</p></div>
-      <div class="principle"><h3>Conversação desde o dia 1</h3><p>Você fala na primeira aula. A gramática vem a serviço da comunicação, nunca o contrário.</p></div>
-      <div class="principle"><h3>Seus objetivos, seu roteiro</h3><p>Viagem, carreira, intercâmbio ou prova: o conteúdo é montado em torno do que importa para você.</p></div>
+<section id="teste">
+  <div class="wrap test-wrap">
+    <div>
+      <div class="eyebrow"><span lang="pt">Teste de nível gratuito</span><span lang="en">Free level test</span></div>
+      <h2 class="h2" lang="pt">Descubra seu <em>nível.</em></h2>
+      <h2 class="h2" lang="en">Discover your <em>level.</em></h2>
+      <p class="muted" style="margin-top:24px" lang="pt">Dez perguntas, cerca de dois minutos. Ao final, você recebe seu nível estimado e pode me enviar o resultado direto pelo WhatsApp.</p>
+      <p class="muted" style="margin-top:24px" lang="en">Ten questions, about two minutes. At the end, you'll get your estimated level and can send me the result directly on WhatsApp.</p>
     </div>
-    <div class="tests">
-      <div class="test"><p>"Depois de anos estudando sozinho, finalmente consegui conduzir reuniões em inglês sem ensaiar cada frase."</p><footer><b>Eduardo</b> · Gerente de projetos, Curitiba</footer></div>
-      <div class="test"><p>"Comecei do zero aos 52 anos. As aulas são pacientes, claras e muito agradáveis."</p><footer><b>Lúcia</b> · Aposentada, Porto Alegre</footer></div>
+    <div class="lt-box" data-level-test data-btn="btn btn-dark" data-btn2="btn"></div>
+  </div>
+</section>
+
+<section id="dicas" class="pt0">
+  <div class="wrap">
+    <div class="eyebrow"><span lang="pt">Dicas de inglês</span><span lang="en">English tips</span></div>
+    <h2 class="h2" style="max-width:780px" lang="pt">Seis erros que <em>todo brasileiro</em> comete.</h2>
+    <h2 class="h2" style="max-width:780px" lang="en">Six mistakes <em>every Brazilian</em> makes.</h2>
+    <div class="tips">
+      <div class="tip"><div class="n">01</div><div class="no">I have 25 years.</div><div class="yes">I'm 25 years old.</div>
+        <p lang="pt">Em inglês, idade usa o verbo <b>to be</b>, não <b>to have</b>.</p><p lang="en">In English, age uses <b>to be</b>, not <b>to have</b>.</p></div>
+      <div class="tip"><div class="n">02</div><div class="no">Actually, I live in Uberlândia.</div><div class="yes">Currently, I live in Uberlândia.</div>
+        <p lang="pt"><b>Actually</b> significa "na verdade". Para "atualmente", use <b>currently</b>.</p><p lang="en"><b>Actually</b> means "in fact". For "atualmente", use <b>currently</b>.</p></div>
+      <div class="tip"><div class="n">03</div><div class="no">I pretend to travel next year.</div><div class="yes">I plan to travel next year.</div>
+        <p lang="pt"><b>Pretend</b> significa fingir. Para "pretender", use <b>plan to</b> ou <b>intend to</b>.</p><p lang="en"><b>Pretend</b> means to fake. For "pretender", use <b>plan to</b> or <b>intend to</b>.</p></div>
+      <div class="tip"><div class="n">04</div><div class="no">I bought it at the library.</div><div class="yes">I bought it at the bookstore.</div>
+        <p lang="pt"><b>Library</b> é biblioteca. Livraria é <b>bookstore</b>.</p><p lang="en"><b>Library</b> = biblioteca. A "livraria" is a <b>bookstore</b>.</p></div>
+      <div class="tip"><div class="n">05</div><div class="no">All my parents came to the party.</div><div class="yes">All my relatives came to the party.</div>
+        <p lang="pt"><b>Parents</b> são só pai e mãe. Parentes são <b>relatives</b>.</p><p lang="en"><b>Parents</b> are just mom and dad. "Parentes" are <b>relatives</b>.</p></div>
+      <div class="tip"><div class="n">06</div><div class="no">I'm agree with you.</div><div class="yes">I agree with you.</div>
+        <p lang="pt"><b>Agree</b> já é verbo. Não precisa do "am".</p><p lang="en"><b>Agree</b> is already a verb. No "am" needed.</p></div>
     </div>
   </div>
 </section>
 
-<section id="planos" style="padding-top:0">
+<section id="metodo" class="pt0">
   <div class="wrap">
-    <div class="eyebrow">Planos</div>
-    <h2 style="font-size:clamp(38px,4.5vw,60px);margin-top:16px">Investimento</h2>
+    <div class="eyebrow"><span lang="pt">O método</span><span lang="en">The method</span></div>
+    <h2 class="h2" style="max-width:760px" lang="pt">Pensado para quem <em>pensa em português.</em></h2>
+    <h2 class="h2" style="max-width:760px" lang="en">Designed for people who <em>think in Portuguese.</em></h2>
+    <div class="principles">
+      <div class="principle"><h3><span lang="pt">Erros comuns, resolvidos</span><span lang="en">Common mistakes, solved</span></h3><p lang="pt">Foco nas armadilhas típicas de brasileiros: falsos cognatos, o som do "th", as preposições e muito mais.</p><p lang="en">A focus on the typical traps for Brazilians: false friends, the "th" sound, prepositions and more.</p></div>
+      <div class="principle"><h3><span lang="pt">Conversação desde o dia 1</span><span lang="en">Conversation from day one</span></h3><p lang="pt">Você fala na primeira aula. A gramática vem a serviço da comunicação, nunca o contrário.</p><p lang="en">You speak in your very first lesson. Grammar serves communication, never the other way around.</p></div>
+      <div class="principle"><h3><span lang="pt">Seus objetivos, seu roteiro</span><span lang="en">Your goals, your roadmap</span></h3><p lang="pt">Viagem, carreira, intercâmbio ou prova: o conteúdo é montado em torno do que importa para você.</p><p lang="en">Travel, career, study abroad or exams: the content is built around what matters to you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="planos" class="pt0">
+  <div class="wrap">
+    <div class="eyebrow"><span lang="pt">Planos</span><span lang="en">Pricing</span></div>
+    <h2 class="h2"><span lang="pt">Investimento</span><span lang="en">Investment</span></h2>
     <div class="plans">
       <div class="plan">
-        <h3>Turma</h3>
-        <p class="muted">4 a 6 alunos do mesmo nível</p>
-        <div class="price">R$ 399<small>/mês</small></div>
-        <ul><li>2 aulas por semana (50 min)</li><li>Professor nativo dos EUA</li><li>Material digital incluso</li><li>Grupo de prática no WhatsApp</li></ul>
-        <a class="btn btn-dark" href="#contato">Escolher</a>
+        <h3><span lang="pt">Turma</span><span lang="en">Group</span></h3>
+        <p class="muted"><span lang="pt">4 a 6 alunos do mesmo nível</span><span lang="en">4–6 students at the same level</span></p>
+        <div class="price">R$ 399<small lang="pt">/mês</small><small lang="en">/month</small></div>
+        <div class="fp"><span lang="pt">Fundador: R$ 319/mês nos 3 primeiros meses</span><span lang="en">Founding: R$ 319/month for 3 months</span></div>
+        <ul lang="pt"><li>2 aulas por semana (50 min)</li><li>Professor nativo dos EUA</li><li>Material digital incluso</li><li>Grupo de prática no WhatsApp</li></ul>
+        <ul lang="en"><li>2 lessons a week (50 min)</li><li>Native US teacher</li><li>Digital materials included</li><li>WhatsApp practice group</li></ul>
+        <a class="btn" href="#contato"><span lang="pt">Escolher</span><span lang="en">Choose</span></a>
       </div>
       <div class="plan feat">
-        <div class="eyebrow" style="color:#e9a27f;margin-bottom:8px">Mais escolhido</div>
-        <h3>Particular</h3>
-        <p class="muted">Aulas 1:1 personalizadas</p>
-        <div class="price">R$ 1.290<small>/mês</small></div>
-        <p class="muted" style="font-size:14px">ou R$ 180 por aula avulsa</p>
-        <ul><li>8 aulas individuais por mês (50 min)</li><li>Horário flexível</li><li>Plano 100% personalizado</li><li>Suporte pelo WhatsApp</li></ul>
-        <a class="btn btn-dark" href="#contato">Escolher</a>
+        <div class="eyebrow" style="color:#e9a27f;margin-bottom:8px"><span lang="pt">Mais escolhido</span><span lang="en">Most popular</span></div>
+        <h3><span lang="pt">Particular</span><span lang="en">Private</span></h3>
+        <p class="muted"><span lang="pt">Aulas 1:1 personalizadas</span><span lang="en">Personalized 1:1 lessons</span></p>
+        <div class="price">R$ 1.290<small lang="pt">/mês</small><small lang="en">/month</small></div>
+        <p class="muted" style="font-size:14px"><span lang="pt">ou R$ 180 por aula avulsa</span><span lang="en">or R$ 180 per single lesson</span></p>
+        <div class="fp"><span lang="pt">Fundador: R$ 1.032/mês nos 3 primeiros meses</span><span lang="en">Founding: R$ 1,032/month for 3 months</span></div>
+        <ul lang="pt"><li>8 aulas individuais por mês (50 min)</li><li>Horário flexível</li><li>Plano 100% personalizado</li><li>Suporte pelo WhatsApp</li></ul>
+        <ul lang="en"><li>8 private lessons a month (50 min)</li><li>Flexible schedule</li><li>100% personalized plan</li><li>WhatsApp support</li></ul>
+        <a class="btn btn-dark" href="#contato"><span lang="pt">Escolher</span><span lang="en">Choose</span></a>
       </div>
       <div class="plan">
-        <h3>Business &amp; Provas</h3>
-        <p class="muted">Carreira, entrevistas e exames</p>
-        <div class="price">R$ 260<small>/aula</small></div>
-        <p class="muted" style="font-size:14px">pacotes com desconto disponíveis</p>
-        <ul><li>Business English e reuniões</li><li>Simulados de entrevista</li><li>Preparação TOEFL · IELTS</li><li>Feedback escrito semanal</li></ul>
-        <a class="btn btn-dark" href="#contato">Escolher</a>
+        <h3><span lang="pt">Business &amp; Provas</span><span lang="en">Business &amp; Exams</span></h3>
+        <p class="muted"><span lang="pt">Carreira, entrevistas e exames</span><span lang="en">Career, interviews and exams</span></p>
+        <div class="price">R$ 260<small lang="pt">/aula</small><small lang="en">/lesson</small></div>
+        <p class="muted" style="font-size:14px"><span lang="pt">pacotes com desconto disponíveis</span><span lang="en">discounted packages available</span></p>
+        <div class="fp"><span lang="pt">Fundador: R$ 208/aula nos 3 primeiros meses</span><span lang="en">Founding: R$ 208/lesson for 3 months</span></div>
+        <ul lang="pt"><li>Business English e reuniões</li><li>Simulados de entrevista</li><li>Preparação TOEFL · IELTS</li><li>Feedback escrito semanal</li></ul>
+        <ul lang="en"><li>Business English and meetings</li><li>Mock interviews</li><li>TOEFL · IELTS prep</li><li>Weekly written feedback</li></ul>
+        <a class="btn" href="#contato"><span lang="pt">Escolher</span><span lang="en">Choose</span></a>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="fundador" class="pt0">
+  <div class="wrap">
+    <div class="founding">
+      <div>
+        <div class="eyebrow"><span lang="pt">Oferta de lançamento</span><span lang="en">Launch offer</span></div>
+        <h2 lang="pt">Seja um aluno <em>fundador.</em></h2>
+        <h2 lang="en">Become a <em>founding student.</em></h2>
+        <p lang="pt">Estou abrindo as primeiras vagas pelo novo site. As dez primeiras pessoas que se inscreverem recebem condições especiais. Em troca, peço apenas um depoimento sincero após o primeiro mês.</p>
+        <p lang="en">I'm opening the first spots through my new website. The first ten people to sign up receive special terms. In return, I only ask for an honest review after the first month.</p>
+        <div class="spots"><span lang="pt">Restam <span data-spots>10</span> vagas.</span><span lang="en"><span data-spots>10</span> spots remaining.</span></div>
+        <a class="btn btn-dark" href="#contato"><span lang="pt">Garantir minha vaga</span><span lang="en">Reserve my spot</span></a>
+      </div>
+      <ul class="perks">
+        <li><span class="n">i.</span><span><b lang="pt">20% de desconto</b><b lang="en">20% off</b><small lang="pt">nos três primeiros meses, em qualquer plano</small><small lang="en">your first three months, on any plan</small></span></li>
+        <li><span class="n">ii.</span><span><b lang="pt">Aula experimental gratuita</b><b lang="en">Free trial lesson</b><small lang="pt">com avaliação completa de nível</small><small lang="en">with a complete level assessment</small></span></li>
+        <li><span class="n">iii.</span><span><b lang="pt">Prioridade nos horários</b><b lang="en">First choice of times</b><small lang="pt">escolha seus horários antes de todos</small><small lang="en">pick your schedule before anyone else</small></span></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -251,27 +424,57 @@
 <section class="contact" id="contato">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Primeira aula gratuita</div>
+      <div class="eyebrow"><span lang="pt">Primeira aula gratuita</span><span lang="en">First lesson free</span></div>
       <h2 style="margin-top:16px">Shall we <em>begin?</em></h2>
-      <p class="muted" style="margin-top:20px;font-size:18px">Preencha o formulário e entraremos em contato em até 24 horas para agendar sua aula experimental.</p>
-    </div>
-    <form onsubmit="event.preventDefault(); this.innerHTML='<p class=serif style=font-size:28px>Obrigado! Entraremos em contato em breve.</p>';">
-      <div><label for="n">Nome</label><input id="n" required></div>
-      <div><label for="w">WhatsApp</label><input id="w" type="tel" placeholder="(11) 90000-0000" required></div>
-      <div><label for="l">Seu nível</label>
-        <select id="l"><option>Não sei ainda</option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select>
+      <p class="muted" style="margin-top:20px;font-size:18px" lang="pt">Preencha o formulário e a mensagem abre direto no meu WhatsApp. Ou, se preferir, fale comigo por e-mail.</p>
+      <p class="muted" style="margin-top:20px;font-size:18px" lang="en">Fill in the form and the message opens straight in my WhatsApp. Or, if you prefer, reach me by email.</p>
+      <div class="direct">
+        <a data-wa href="#"><span>WhatsApp</span><span>→</span></a>
+        <a data-email href="#"><span data-email-text>E-mail</span><span>→</span></a>
       </div>
-      <button class="btn btn-dark" type="submit">Quero minha aula grátis</button>
+    </div>
+    <form id="lead-form">
+      <div><label for="n"><span lang="pt">Nome</span><span lang="en">Name</span></label><input id="n" required autocomplete="name"></div>
+      <div><label for="l"><span lang="pt">Seu nível</span><span lang="en">Your level</span></label>
+        <select id="l">
+          <option value="?" data-pt="Não sei ainda" data-en="Not sure yet">Não sei ainda</option>
+          <option value="1" data-pt="Iniciante" data-en="Beginner">Iniciante</option>
+          <option value="2" data-pt="Intermediário" data-en="Intermediate">Intermediário</option>
+          <option value="3" data-pt="Avançado" data-en="Advanced">Avançado</option>
+        </select>
+      </div>
+      <div><label for="p"><span lang="pt">Plano de interesse</span><span lang="en">Plan of interest</span></label>
+        <select id="p">
+          <option value="t" data-pt="Turma" data-en="Group">Turma</option>
+          <option value="p" data-pt="Particular" data-en="Private">Particular</option>
+          <option value="b" data-pt="Business &amp; Provas" data-en="Business &amp; Exams">Business &amp; Provas</option>
+        </select>
+      </div>
+      <div><label for="g"><span lang="pt">Seu objetivo (opcional)</span><span lang="en">Your goal (optional)</span></label><input id="g"></div>
+      <button class="btn btn-dark" type="submit"><span lang="pt">Enviar pelo WhatsApp</span><span lang="en">Send via WhatsApp</span></button>
+      <p class="form-note" lang="pt">Ao enviar, abriremos o WhatsApp com sua mensagem pronta.</p>
+      <p class="form-note" lang="en">When you send, WhatsApp opens with your message ready to go.</p>
     </form>
   </div>
 </section>
 
 <div class="site-foot">
   <div class="wrap">
-    <span>© 2026 English Class</span>
-    <span>Instagram · WhatsApp · E-mail</span>
+    <span>© 2026 English Class · Teacher Julian · Uberlândia, MG</span>
+    <span><a data-wa href="#">WhatsApp</a> · <a data-email="show" href="#">e-mail</a></span>
   </div>
 </div>
 
+<script>
+  document.getElementById("lead-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const pick = (id) => { const s = document.getElementById(id); return s.options[s.selectedIndex].text; };
+    const name = document.getElementById("n").value.trim(), goal = document.getElementById("g").value.trim();
+    const msg = EC.lang() === "en"
+      ? `Hi Julian! My name is ${name}. Level: ${pick("l")}. Plan: ${pick("p")}.${goal ? " Goal: " + goal + "." : ""} I'd like to book my free trial lesson.`
+      : `Olá Julian! Meu nome é ${name}. Nível: ${pick("l")}. Plano: ${pick("p")}.${goal ? " Objetivo: " + goal + "." : ""} Quero agendar minha aula experimental grátis.`;
+    window.open(EC.waLink(msg), "_blank", "noopener");
+  });
+</script>
 </body>
 </html>
