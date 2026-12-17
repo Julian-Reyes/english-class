@@ -223,7 +223,7 @@
       <div><b>San Diego</b><span lang="pt">professor nativo dos EUA</span><span lang="en">native US teacher</span></div>
       <div><b>A1 – C2</b><span lang="pt">todos os níveis</span><span lang="en">every level</span></div>
       <div><b>1:1</b><span lang="pt">ou turmas pequenas</span><span lang="en">or small groups</span></div>
-      <div><b>100%</b><span lang="pt">ao vivo</span><span lang="en">live</span></div>
+      <div><b>Online</b><span lang="pt">ou presencial em Uberlândia</span><span lang="en">or in person in Uberlândia</span></div>
     </div>
   </div>
 </header>
@@ -299,7 +299,7 @@
         <div><small lang="pt">Origem</small><small lang="en">From</small>San Diego, California 🇺🇸</div>
         <div><small lang="pt">Mora em</small><small lang="en">Lives in</small>Uberlândia, Minas Gerais 🇧🇷</div>
         <div><small lang="pt">Sotaque</small><small lang="en">Accent</small><span lang="pt">Americano (Califórnia)</span><span lang="en">American (California)</span></div>
-        <div><small lang="pt">Aulas</small><small lang="en">Lessons</small><span lang="pt">Online, para todo o Brasil</span><span lang="en">Online, all over Brazil</span></div>
+        <div><small lang="pt">Aulas</small><small lang="en">Lessons</small><span lang="pt">Online ou presencial em Uberlândia</span><span lang="en">Online, or in person in Uberlândia</span></div>
       </div>
       <div class="sig">— Julian</div>
     </div>
@@ -461,7 +461,7 @@
 <div class="site-foot">
   <div class="wrap">
     <span>© 2026 English Class · Teacher Julian · Uberlândia, MG</span>
-    <span><a data-wa href="#">WhatsApp</a> · <a data-email="show" href="#">e-mail</a></span>
+    <span><a data-wa href="#">WhatsApp</a> · <a data-email="show" href="#">e-mail</a> · <a href="../privacidade/"><span lang="pt">Privacidade</span><span lang="en">Privacy</span></a></span>
   </div>
 </div>
 
@@ -473,6 +473,7 @@
     const msg = EC.lang() === "en"
       ? `Hi Julian! My name is ${name}. Level: ${pick("l")}. Plan: ${pick("p")}.${goal ? " Goal: " + goal + "." : ""} I'd like to book my free trial lesson.`
       : `Olá Julian! Meu nome é ${name}. Nível: ${pick("l")}. Plano: ${pick("p")}.${goal ? " Objetivo: " + goal + "." : ""} Quero agendar minha aula experimental grátis.`;
+    EC.track("Lead", { method: "form", level: pick("l"), plan: pick("p") });
     window.open(EC.waLink(msg), "_blank", "noopener");
   });
 </script>

@@ -24,3 +24,11 @@ html[data-lang="en"] [lang="pt"] { display: none !important; }
 .lt-opt.wrong { border-color: #ef4444 !important; background: rgba(239,68,68,.14) !important; }
 .lt-q u { text-decoration: none; border-bottom: 3px solid currentColor; display: inline-block; min-width: 2.5em; }
 .lt-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* Cookie consent banner */
+.consent { position: fixed; left: 20px; bottom: 20px; z-index: 1001; max-width: 420px; background: #fff; color: #1a1a1a; border-radius: 16px; padding: 18px 20px; box-shadow: 0 12px 40px rgba(0,0,0,.25); font: 14px/1.5 Inter, system-ui, sans-serif; }
+.consent a { color: inherit; text-decoration: underline; }
+.consent-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 12px; }
+.consent button { font: 600 14px Inter, system-ui, sans-serif; padding: 9px 18px; border-radius: 999px; border: 1px solid #c9c9c9; background: #fff; color: #1a1a1a; cursor: pointer; }
+.consent button.yes { background: #1a1a1a; border-color: #1a1a1a; color: #fff; }
+@media (max-width: 600px) { .consent { left: 12px; right: 12px; bottom: 96px; max-width: none; } }

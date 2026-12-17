@@ -5,6 +5,13 @@
     whatsapp: "18582437162",            // digits only, with country code (1 = US)
     email: "julian.edward.reyes@gmail.com",
     foundingSpots: 10,                  // founding-student spots left
+
+    // Visitor stats. Paste your IDs here; leave "" to turn one off.
+    analytics: {
+      cloudflareToken: "",              // Cloudflare Web Analytics token (no cookies, always on)
+      ga4Id: "",                        // Google Analytics 4, e.g. "G-ABC123XYZ" (only after cookie consent)
+      metaPixelId: "",                  // Meta Pixel, e.g. "123456789012345" (only after cookie consent)
+    },
   };
 
   const WA_MSG = {
@@ -67,6 +74,7 @@
           <div class="lt-opts">${q.o.map((o, k) => `<button class="lt-opt" data-k="${k}">${o}</button>`).join("")}</div>`;
         el.querySelectorAll(".lt-opt").forEach((b) => (b.onclick = () => {
           if (locked) return; locked = true;
+          if (step === 0) track("LevelTestStart");
           const ok = +b.dataset.k === q.a;
           if (ok) score++;
           b.classList.add(ok ? "correct" : "wrong");
@@ -76,6 +84,7 @@
       } else {
         const idx = score <= 3 ? 0 : score <= 7 ? 1 : 2;
         const [name, cefr, desc] = t.levels[idx];
+        if (!el.dataset.tracked) { el.dataset.tracked = "1"; track("LevelTestComplete", { level: T.en.levels[idx][0], score }); }
         el.innerHTML = `<div class="lt-progress">${prog}</div>
           <div class="lt-result lvl-${idx}">
             <div class="lt-label">${t.result} ${score} ${t.of} ${QUESTIONS.length}. ${t.estimated}</div>
@@ -83,16 +92,94 @@
             <div class="lt-cefr">${cefr}</div>
             <p class="lt-desc">${desc}</p>
             <div class="lt-actions">
-              <a class="${btn}" href="${waLink(t.msg(name, score))}" target="_blank" rel="noopener">${t.book} →</a>
+              <a class="${btn}" data-lead href="${waLink(t.msg(name, score))}" target="_blank" rel="noopener">${t.book} →</a>
               <button class="${btn2}" data-redo>${t.redo}</button>
             </div>
           </div>`;
-        el.querySelector("[data-redo]").onclick = () => { step = 0; score = 0; render(); };
+        el.querySelector("[data-redo]").onclick = () => { step = 0; score = 0; delete el.dataset.tracked; render(); };
       }
     }
     render();
     return { render };
   }
+
+  /* ---------- Analytics + consent ---------- */
+  const A = CONFIG.analytics;
+  const needsConsent = () => !!(A.ga4Id || A.metaPixelId);
+  const getConsent = () => { try { return localStorage.getItem("consent"); } catch (e) { return null; } };
+
+  function loadScript(src, attrs) {
+    const s = document.createElement("script");
+    s.async = true; s.src = src;
+    Object.entries(attrs || {}).forEach(([k, v]) => s.setAttribute(k, v));
+    document.head.appendChild(s);
+  }
+  function loadCloudflare() {
+    if (A.cloudflareToken) loadScript("https://static.cloudflareinsights.com/beacon.min.js", { "data-cf-beacon": JSON.stringify({ token: A.cloudflareToken }) });
+  }
+  function loadConsentedTrackers() {
+    if (A.ga4Id && !window.gtag) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag("js", new Date()); gtag("config", A.ga4Id);
+      loadScript("https://www.googletagmanager.com/gtag/js?id=" + A.ga4Id);
+    }
+    if (A.metaPixelId && !window.fbq) {
+      const n = (window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); });
+      if (!window._fbq) window._fbq = n;
+      n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
+      loadScript("https://connect.facebook.net/en_US/fbevents.js");
+      fbq("init", A.metaPixelId); fbq("track", "PageView");
+    }
+  }
+
+  // Event names: Meta standard event (or custom) + GA4 name
+  const EVENTS = {
+    Contact: { meta: "Contact", ga: "contact" },
+    Lead: { meta: "Lead", ga: "generate_lead" },
+    LevelTestStart: { meta: "LevelTestStart", custom: true, ga: "level_test_start" },
+    LevelTestComplete: { meta: "LevelTestComplete", custom: true, ga: "level_test_complete" },
+  };
+  function track(name, params) {
+    const e = EVENTS[name] || { meta: name, custom: true, ga: name };
+    params = Object.assign({ page: location.pathname, lang: lang() }, params || {});
+    try { if (window.fbq) fbq(e.custom ? "trackCustom" : "track", e.meta, params); } catch (err) {}
+    try { if (window.gtag) gtag("event", e.ga, params); } catch (err) {}
+  }
+
+  function consentBanner() {
+    if (!needsConsent()) return;
+    const c = getConsent();
+    if (c === "yes") { loadConsentedTrackers(); return; }
+    if (c === "no") return;
+    const privacy = new URL("../privacidade/", scriptSrc || location.href).href;
+    const b = document.createElement("div");
+    b.className = "consent";
+    b.innerHTML = `<p><span lang="pt">Usamos cookies para medir visitas e melhorar nossos anúncios. </span><span lang="en">We use cookies to measure visits and improve our ads. </span><a href="${privacy}"><span lang="pt">Política de privacidade</span><span lang="en">Privacy policy</span></a></p>
+      <div class="consent-actions"><button data-c="no"><span lang="pt">Recusar</span><span lang="en">Decline</span></button><button data-c="yes" class="yes"><span lang="pt">Aceitar</span><span lang="en">Accept</span></button></div>`;
+    b.querySelectorAll("button").forEach((btn) => (btn.onclick = () => {
+      try { localStorage.setItem("consent", btn.dataset.c); } catch (e) {}
+      if (btn.dataset.c === "yes") loadConsentedTrackers();
+      b.remove();
+    }));
+    document.body.appendChild(b);
+  }
+
+  // Track every WhatsApp / email click (links marked data-lead count as a Lead)
+  document.addEventListener("click", (ev) => {
+    const a = ev.target.closest && ev.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href") || "";
+    const method = href.indexOf("https://wa.me/") === 0 ? "whatsapp" : href.indexOf("mailto:") === 0 ? "email" : null;
+    if (!method) return;
+    const sec = a.closest("section, header, nav, footer, .wa-float, .fbar");
+    const plan = a.closest(".plan");
+    track(a.hasAttribute("data-lead") ? "Lead" : "Contact", {
+      method,
+      location: a.classList.contains("wa-float") ? "floating_button" : (sec && (sec.id || sec.tagName.toLowerCase())) || "page",
+      plan: plan ? (plan.querySelector("h3") || {}).textContent : undefined,
+    });
+  }, true);
 
   /* ---------- Language + links ---------- */
   let tests = [];
@@ -114,10 +201,14 @@
     apply();
   }
 
-  window.EC = { waLink, lang, CONFIG };
+  window.EC = { waLink, lang, CONFIG, track,
+    resetConsent() { try { localStorage.removeItem("consent"); } catch (e) {} location.reload(); } };
+  const scriptSrc = document.currentScript && document.currentScript.src;
 
   document.addEventListener("DOMContentLoaded", () => {
     addFloatingButton();
+    loadCloudflare();
+    consentBanner();
     document.querySelectorAll("[data-lang-toggle] button").forEach((b) => (b.onclick = () => setLang(b.dataset.set)));
     tests = [...document.querySelectorAll("[data-level-test]")].map(levelTest);
     apply();
