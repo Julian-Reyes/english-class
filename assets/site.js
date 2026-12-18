@@ -9,7 +9,7 @@
 
     // Visitor stats. Paste your IDs here; leave "" to turn one off.
     analytics: {
-      cloudflareToken: "",              // Cloudflare Web Analytics token (no cookies, always on)
+      cloudflareToken: "b8fe93b67cb949f4a1108bf861b20516",              // Cloudflare Web Analytics token (no cookies, always on)
       ga4Id: "",                        // Google Analytics 4, e.g. "G-ABC123XYZ" (only after cookie consent)
       metaPixelId: "",                  // Meta Pixel, e.g. "123456789012345" (only after cookie consent)
     },
